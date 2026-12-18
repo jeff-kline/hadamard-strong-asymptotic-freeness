@@ -86,4 +86,16 @@ theorem fourier_counterexample_probability_real (n : ℕ) (hn : 4 ≤ n)
         (permW σ * quarterProj n * (permW σ)ᵀ))} : ℝ) / (n.factorial : ℝ) :=
   fourier_event_prob_aux n hn B hB
 
+open Classical in
+/-- Combined Proposition 4 corollary, final name: for a projection `B`, with probability at least
+`⌊n/4⌋/n` the norm equals one. -/
+theorem fourier_counterexample_probability_eq_one (n : ℕ) (hn : 4 ≤ n)
+    (B : Matrix (Fin n) (Fin n) ℂ) (hB : B.mulVec (onesVec n) = onesVec n)
+    (hBh : B.IsHermitian) (hBi : B * B = B) :
+    (((n / 4 : ℕ) : ℝ) / (n : ℝ)) ≤ (Fintype.card {σ : Equiv.Perm (Fin n) //
+      opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ)) = 1} : ℝ) / (n.factorial : ℝ) :=
+  fourier_eq_one_prob_aux n hn B hB hBh hBi
+
 end StrongFreeness

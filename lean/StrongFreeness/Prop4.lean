@@ -136,4 +136,59 @@ theorem fourier_event_prob_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin
   rw [e]
   exact div_le_div_of_nonneg_right (by exact_mod_cast h) (Nat.cast_nonneg _)
 
+open Classical in
+/-- Count of permutations for which the norm equals one (projection `B`). -/
+theorem fourier_eq_one_count_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
+    (hB : B.mulVec (onesVec n) = onesVec n) (hBh : B.IsHermitian) (hBi : B * B = B) :
+    (n / 4) * (n - 1).factorial ≤ Fintype.card {σ : Equiv.Perm (Fin n) //
+      opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ)) = 1} := by
+  haveI : NeZero n := ⟨by omega⟩
+  have hz : (⟨0, by omega⟩ : Fin n) = 0 := Fin.ext (by simp)
+  let S : Finset (Fin n) := Finset.univ.filter (fun k : Fin n => (k : ℕ) < n / 4)
+  have hS : S.card = n / 4 := by
+    have hle : n / 4 ≤ n := Nat.div_le_self n 4
+    have h : S = (Finset.univ : Finset (Fin (n / 4))).image (Fin.castLE hle) := by
+      ext k
+      simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image]
+      constructor
+      · intro hk
+        exact ⟨⟨k, hk⟩, Fin.ext rfl⟩
+      · rintro ⟨j, rfl⟩
+        exact j.2
+    rw [h, Finset.card_image_of_injective _ (Fin.castLE_injective hle)]
+    simp
+  have hc := perm_hits_zero_count_aux n S
+  rw [hS] at hc
+  rw [← hc]
+  refine Fintype.card_le_of_injective (fun σ => ⟨σ.1, ?_⟩) ?_
+  · obtain ⟨s, hs, hs0⟩ := Finset.mem_image.1 σ.2
+    have hk : (s : ℕ) < n / 4 := (Finset.mem_filter.1 hs).2
+    exact fourier_norm_eq_one_aux n hn B hB σ.1 ⟨s, hk, hs0.trans hz.symm⟩ hBh hBi
+  · intro a b h
+    apply Subtype.ext
+    have h' := congrArg Subtype.val h
+    exact h'
+
+open Classical in
+/-- Probability form of the combined corollary. -/
+theorem fourier_eq_one_prob_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
+    (hB : B.mulVec (onesVec n) = onesVec n) (hBh : B.IsHermitian) (hBi : B * B = B) :
+    (((n / 4 : ℕ) : ℝ) / (n : ℝ)) ≤ (Fintype.card {σ : Equiv.Perm (Fin n) //
+      opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ)) = 1} : ℝ) / (n.factorial : ℝ) := by
+  haveI : NeZero n := ⟨by omega⟩
+  have h := fourier_eq_one_count_aux n hn B hB hBh hBi
+  have hn0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne n)
+  have hf : (((n - 1).factorial : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  have e : (((n / 4 : ℕ) : ℝ) / (n : ℝ))
+      = ((((n / 4) * (n - 1).factorial : ℕ) : ℝ)) / (n.factorial : ℝ) := by
+    rw [← Nat.mul_factorial_pred (NeZero.ne n)]
+    push_cast
+    field_simp
+  rw [e]
+  exact div_le_div_of_nonneg_right (by exact_mod_cast h) (Nat.cast_nonneg _)
+
 end StrongFreeness

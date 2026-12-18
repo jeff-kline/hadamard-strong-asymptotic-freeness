@@ -41,3 +41,4 @@ import StrongFreeness
 #print axioms StrongFreeness.fourier_counterexample_norm_eq_one
 #print axioms StrongFreeness.fourier_counterexample_probability
 #print axioms StrongFreeness.fourier_counterexample_probability_real
+#print axioms StrongFreeness.fourier_counterexample_probability_eq_one
