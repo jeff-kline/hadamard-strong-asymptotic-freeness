@@ -53,6 +53,15 @@ Voiculescu proved that deterministic matrices conjugated by independent Haar uni
 |---|---|
 | Theorem 1 and Corollaries 2 and 3 | proved on paper; review outside the drafting process under way |
 | Proposition 4 and Remark 5 | proved on paper |
+| Finite steps of Lemmas 2.1 and 3.1, equation (4.1) and Proposition 4 | checked in Lean 4 ([`lean/`](lean/)) |
+
+A Lean 4 formalization in [`lean/`](lean/) checks finite steps of the proofs:
+- the norm inequalities behind Lemma 2.1, for one merge and for two arrays;
+- the row, column and entry bounds for chain kernels and their products, and the $\sqrt n$ saving, used in the proof of Lemma 3.1;
+- equation (4.1) in a generic form, for arbitrary functions of the labels;
+- for Proposition 4 and every $n\ge4$, that the compression has norm at least one with probability at least $\lfloor n/4\rfloor/n$ for every $B_n$ fixing the constant vector, and norm exactly one on the same event when $B_n$ is an orthogonal projection.
+
+Theorem 1, the corollaries, Remark 5, the results of Sections 5 to 8, the matching and expansion arguments of Sections 3 and 4, and the strong convergence and free-limit value $3/4$ in Proposition 4 are proved or cited on paper, not formalized. The 42 declarations listed in `lean/StrongFreenessAudit.lean` depend only on Lean's standard axioms. Run `make lean` (needs `elan`; downloads the Mathlib cache), or see the CI run named in [VERIFICATION.md](VERIFICATION.md).
 
 No result depends on a numerical computation. The diagonal case also has a separate, shorter proof in the frozen notes ([`audit/inputs/diagonal/`](audit/inputs/diagonal/)).
 

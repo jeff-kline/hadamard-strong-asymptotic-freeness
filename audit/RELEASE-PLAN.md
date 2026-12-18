@@ -45,4 +45,4 @@ Neither set has had an independent proof audit. The notes' own review ledgers re
 
 ## Lean
 
-Optional Tier A formalization on branch `lean` (not part of the paper candidate). It never blocks the release.
+Tier A formalization developed on branch `lean`: four prover rounds (Sonnet lane), 16 CI runs, about 76 CI minutes, strict-green at 39ebcb6 (run 50239718693), 42 audited declarations with standard axioms only. On 18 December 2026 the author decided to include it in version 1.0.0; merged into `main` at c8df1ad. Remaining before the freeze: the author's approval of the Lean sentences (paper section *Formal verification*, README, VERIFICATION) and of any abstract sentence; then `audit/lean-prose-check.md` committed with its verdict.

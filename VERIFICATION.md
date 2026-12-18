@@ -1,11 +1,15 @@
 # Reproducing the paper
 
-The paper has no computational component: every theorem is proved on paper, and no claim depends on a computer check.
+The paper has no numerical component: every theorem is proved on paper. A Lean 4 formalization checks finite steps of the proofs (see below); no claim of the paper depends on it.
 
 Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages geometry, amsmath, amssymb, amsthm, fancyhdr, xcolor, microtype, hyperref), using three passes and a fixed timestamp. Two builds give identical bytes.
 
 The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
+## Lean formalization
+
+`make lean` builds the Lean 4 project in `lean/` (Lean v4.36.0, Mathlib pinned in `lean/lake-manifest.json`), prints the axioms of the 42 declarations listed in `lean/StrongFreenessAudit.lean`, and compares that report with [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt), printing a MATCH line. It was not run on the author's laptop (no Lean install, and the Mathlib cache is several gigabytes). The evidence is GitHub Actions run 50239718693 on commit 39ebcb6 of branch `lean`: success, no placeholders (`sorry`, `admit`, `native_decide`, `axiom`), and every listed declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; `evidence/lean-axioms.txt` is that run's axiom report. The branch (tip c8df1ad) was merged into `main` in merge commit e1efff5. Since that run, the only changes are a review record (`lean/rounds/round-04-review.md`) and the workflow's branch filter, which now includes `main`; no Lean source changed. The statement-fidelity audits are [`audit/lean-fidelity-R1.md`](audit/lean-fidelity-R1.md) and [`audit/lean-fidelity-R2.md`](audit/lean-fidelity-R2.md); the prover's round logs and the coordinator's reviews are in [`lean/rounds/`](lean/rounds/).
+
 ## Candidate record
 
-The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-17.sha256)). The reading copy `paper/main.pdf` has SHA-256 `e02c6365e13d1a9b427431171bc2e5ba1e06f333706637cb40d5ee6072052394`.
+The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-17.sha256)). The reading copy `paper/main.pdf` has SHA-256 `e741484b18cdd8bd0a2317e529e1cbb3f50a3d265cd4837984279cb2e5e20068`.

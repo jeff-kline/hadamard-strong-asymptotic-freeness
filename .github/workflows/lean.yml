@@ -5,7 +5,7 @@
 name: lean
 on:
   push:
-    branches: [lean]
+    branches: [main, lean]
     paths:
       - 'lean/**'
       - '.github/workflows/lean.yml'
