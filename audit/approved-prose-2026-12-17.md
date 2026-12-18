@@ -43,3 +43,13 @@ Lean 4 checks finite steps of the proofs, including the counterexample's norm-on
 Repaired the same day after a cold claims check of the sentence: "its probability" could be read as the exact value, while Lean proves (and the paper states) only the lower bound $\lfloor n/4\rfloor/n$. The author chose the repaired version ("the repaired version"). Final sentence:
 
 Lean 4 checks finite steps of the proofs, including the counterexample's norm-one event and a lower bound on its probability; the main argument is proved on paper.
+
+## Release text approved by the author 2026-12-18 ("yes, yes and yes")
+
+Re-dating to 18 December 2026 (status line, title page, build date) was approved together with the two items below.
+
+About line:
+
+Proves strong asymptotic freeness when Haar unitaries are replaced by a fixed complex Hadamard (or flat) unitary and a random signed permutation, answering Anderson and Farrell's question; Lean 4 checks finite steps of the proofs.
+
+GitHub release notes for v1.0.0: a bold link "Read the v1.0.0 preprint (PDF)" to `paper/main.pdf` at the tag, followed by the abstract verbatim (the README introduction), with no changes needed for GitHub math.

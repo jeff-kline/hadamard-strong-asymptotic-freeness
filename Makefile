@@ -1,6 +1,6 @@
 .PHONY: paper lean
 PDFLATEX ?= pdflatex
-export SOURCE_DATE_EPOCH = 1797530400
+export SOURCE_DATE_EPOCH = 1797616800
 export FORCE_SOURCE_DATE = 1
 export TZ = UTC
 

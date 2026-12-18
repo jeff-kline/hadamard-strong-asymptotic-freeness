@@ -2,7 +2,7 @@
 
 Current verdict: NOT YET ADMITTED
 
-December 17, 2026. This is the release candidate draft for version 1.0.0 of *Strong asymptotic freeness with less randomness*. The author approved the title on 17 December 2026. The author approved the abstract, which is also the README introduction, the same day ([approved text](audit/approved-prose-2026-12-17.md)); it replaced two earlier versions approved that day. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
+December 18, 2026. This is the release candidate for version 1.0.0 of *Strong asymptotic freeness with less randomness*. The author approved the title on 17 December 2026. The author approved the abstract, which is also the README introduction, the same day ([approved text](audit/approved-prose-2026-12-17.md)); it replaced two earlier versions approved that day. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
