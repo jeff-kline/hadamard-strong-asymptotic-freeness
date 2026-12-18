@@ -8,6 +8,8 @@ Paper: "Strong asymptotic freeness with less randomness". Item IDs refer to the 
 
 open scoped BigOperators
 
+open scoped Matrix
+
 namespace StrongFreeness
 
 /-! ## A. Tensor-network merge (paper: Preliminaries, Lemma 2.1) -/

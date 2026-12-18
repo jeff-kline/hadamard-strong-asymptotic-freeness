@@ -6,6 +6,8 @@ import StrongFreeness.Fourier
 
 /-! Final named theorems: each restates a headline pinned statement. -/
 
+open scoped Matrix
+
 namespace StrongFreeness
 
 /-- A2, final name. -/
