@@ -22,4 +22,10 @@ Checked and confirmed in the first pass: the 42 `#print axioms` names in `lean/S
 
 Recheck of the revised sentences: PASS (every revised sentence SUPPORTED).
 
-Verdict: PASS (after the changes above; the Lean sentences await the author's approval).
+The author approved the Lean sentences above on 18 December 2026.
+
+## Abstract sentence (18 December 2026)
+
+The author then added a closing Lean sentence to the abstract (and so to the README introduction): "Lean 4 checks finite steps of the proofs, including the counterexample's norm-one event and its probability; the main argument is proved on paper." A separate cold Sonnet check of it against Proposition 4, Section 9, the section *Formal verification* and the Lean statements (`fourier_counterexample`, `fourier_counterexample_norm_eq_one`, `fourier_counterexample_probability`, `_probability_real`, `_probability_eq_one`) marked "the counterexample", "norm-one event", "finite steps of the proofs" and "the main argument is proved on paper" SUPPORTED. It marked "its probability" loose: it can be read as the exact value, while Lean proves, and the paper states, only the lower bound $\lfloor n/4\rfloor/n$ (PASS WITH CHANGES). Disposition: "a lower bound on its probability", chosen by the author.
+
+Verdict: PASS (after the changes above, approved by the author).

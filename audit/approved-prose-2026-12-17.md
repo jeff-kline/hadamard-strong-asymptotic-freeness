@@ -33,3 +33,13 @@ The eigenvalues of two Hermitian matrices do not determine the eigenvalues of th
 Anderson and Farrell showed that the same limiting distributions arise with far less randomness. A fixed complex Hadamard matrix and a random signed permutation suffice, requiring about $n\log_2 n$ random bits. But convergence of distributions can miss even a persistent exceptional eigenvalue. They asked for a Hadamard analogue of Collins and Male's theorem.
 
 We prove such an analogue. For strongly convergent deterministic inputs, the resulting matrices converge almost surely to free families in normalized trace and in the operator norm of every fixed noncommutative polynomial. Each input may be a finite tuple of noncommuting matrices. Additional tuples require only additional random diagonal signs. The Hadamard matrix may be replaced by any unitary whose entries have absolute value at most $n^{-1/2+o(1)}$. Without the random signs, the conclusion fails for the discrete Fourier matrix.
+
+## Lean sentence added to the abstract, approved by the author 2026-12-18 ("approved; c")
+
+The author chose option (c) of three (no sentence; "Lean 4 checks the finite norm and averaging steps of the proof and of the counterexample."; the sentence below). It ends the abstract's last paragraph and the README introduction. The same message approved the README Lean text and the paper's section *Formal verification* as committed in d5fd008.
+
+Lean 4 checks finite steps of the proofs, including the counterexample's norm-one event and its probability; the main argument is proved on paper.
+
+Repaired the same day after a cold claims check of the sentence: "its probability" could be read as the exact value, while Lean proves (and the paper states) only the lower bound $\lfloor n/4\rfloor/n$. The author chose the repaired version ("the repaired version"). Final sentence:
+
+Lean 4 checks finite steps of the proofs, including the counterexample's norm-one event and a lower bound on its probability; the main argument is proved on paper.
