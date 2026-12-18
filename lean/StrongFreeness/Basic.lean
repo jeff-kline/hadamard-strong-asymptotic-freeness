@@ -16,7 +16,7 @@ variable {m n : Type*} [Fintype m] [Fintype n]
 /-- Operator norm of a complex matrix for the Euclidean (L2) norms on both sides. This is the norm
 `Matrix.instL2OpNormedAddCommGroup`, used without opening the scoped instance, so that it can sit
 next to the Frobenius norm. -/
-noncomputable def opNorm (A : Matrix m n ℂ) : ℝ :=
+noncomputable def opNorm [DecidableEq n] (A : Matrix m n ℂ) : ℝ :=
   letI : NormedAddCommGroup (Matrix m n ℂ) := Matrix.instL2OpNormedAddCommGroup
   ‖A‖
 
