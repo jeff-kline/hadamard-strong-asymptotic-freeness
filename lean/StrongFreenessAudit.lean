@@ -38,3 +38,6 @@ import StrongFreeness
 #print axioms StrongFreeness.signed_perm_factorization
 #print axioms StrongFreeness.fourier_counterexample
 #print axioms StrongFreeness.three_quarters
+#print axioms StrongFreeness.fourier_counterexample_norm_eq_one
+#print axioms StrongFreeness.fourier_counterexample_probability
+#print axioms StrongFreeness.fourier_counterexample_probability_real

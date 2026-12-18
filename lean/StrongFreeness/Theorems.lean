@@ -1,4 +1,5 @@
 import StrongFreeness.Statements
+import StrongFreeness.Prop4
 
 /-! Final named theorems: each restates a headline pinned statement. -/
 
@@ -54,5 +55,35 @@ theorem three_quarters :
     let β : ℝ := 1 / 4
     α + β - 2 * α * β + 2 * Real.sqrt (α * (1 - α) * β * (1 - β)) = 3 / 4 :=
   three_quarters_identity
+
+/-- Proposition 4 corollary, final name: when `B` is an orthogonal projection the norm is exactly one. -/
+theorem fourier_counterexample_norm_eq_one (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
+    (hB : B.mulVec (onesVec n) = onesVec n) (σ : Equiv.Perm (Fin n))
+    (hσ : ∃ k : Fin n, (k : ℕ) < n / 4 ∧ σ k = ⟨0, by omega⟩)
+    (hBh : B.IsHermitian) (hBi : B * B = B) :
+    opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ)) = 1 :=
+  fourier_norm_eq_one_aux n hn B hB σ hσ hBh hBi
+
+open Classical in
+/-- Proposition 4 corollary, final name: the event count. -/
+theorem fourier_counterexample_probability (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
+    (hB : B.mulVec (onesVec n) = onesVec n) :
+    (n / 4) * (n - 1).factorial ≤ Fintype.card {σ : Equiv.Perm (Fin n) //
+      1 ≤ opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ))} :=
+  fourier_event_count_aux n hn B hB
+
+open Classical in
+/-- Proposition 4 corollary, final name: the event count in real-division form. -/
+theorem fourier_counterexample_probability_real (n : ℕ) (hn : 4 ≤ n)
+    (B : Matrix (Fin n) (Fin n) ℂ) (hB : B.mulVec (onesVec n) = onesVec n) :
+    (((n / 4 : ℕ) : ℝ) / (n : ℝ)) ≤ (Fintype.card {σ : Equiv.Perm (Fin n) //
+      1 ≤ opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ))} : ℝ) / (n.factorial : ℝ) :=
+  fourier_event_prob_aux n hn B hB
 
 end StrongFreeness

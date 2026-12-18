@@ -170,16 +170,14 @@ theorem permW_transpose_mulVec (σ : Equiv.Perm (Fin n)) (v : Fin n → ℂ) :
   rw [h]
   exact Matrix.permMatrix_mulVec σ
 
-theorem fourier_assembly_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
+theorem fourier_fixed_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
     (hB : B.mulVec (onesVec n) = onesVec n) (σ : Equiv.Perm (Fin n))
     (hσ : ∃ k : Fin n, (k : ℕ) < n / 4 ∧ σ k = ⟨0, by omega⟩) :
-    ((permW σ * quarterProj n * (permW σ)ᵀ) *
-        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
-        (permW σ * quarterProj n * (permW σ)ᵀ)).mulVec
-      (Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)) = Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)
-    ∧ 1 ≤ opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
-        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
-        (permW σ * quarterProj n * (permW σ)ᵀ)) := by
+    (Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ) : Fin n → ℂ) ≠ 0 ∧
+    (permW σ * quarterProj n * (permW σ)ᵀ).mulVec
+      (Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)) = Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ) ∧
+    (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ).mulVec
+      (Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)) = Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ) := by
   haveI : NeZero n := ⟨by omega⟩
   obtain ⟨k, hk, hσk⟩ := hσ
   have hz : (⟨0, by omega⟩ : Fin n) = 0 := Fin.ext (by simp)
@@ -227,6 +225,19 @@ theorem fourier_assembly_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n
       (Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)) = Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ) := by
     rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
       ← Matrix.mulVec_mulVec, hF, hWt1, hB, hW1, hF1]
+  exact ⟨hv, hP, hQ⟩
+
+theorem fourier_assembly_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fin n) ℂ)
+    (hB : B.mulVec (onesVec n) = onesVec n) (σ : Equiv.Perm (Fin n))
+    (hσ : ∃ k : Fin n, (k : ℕ) < n / 4 ∧ σ k = ⟨0, by omega⟩) :
+    ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ)).mulVec
+      (Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)) = Pi.single (⟨0, by omega⟩ : Fin n) (1 : ℂ)
+    ∧ 1 ≤ opNorm ((permW σ * quarterProj n * (permW σ)ᵀ) *
+        (dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ) *
+        (permW σ * quarterProj n * (permW σ)ᵀ)) := by
+  obtain ⟨hv, hP, hQ⟩ := fourier_fixed_aux n hn B hB σ hσ
   exact fixed_vector_norm_ge_one_aux _ _ _ hv hP hQ
 
 end Assembly
