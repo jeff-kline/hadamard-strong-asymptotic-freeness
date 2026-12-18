@@ -1,6 +1,6 @@
 # Lean statement-fidelity audit, round 1 (statements)
 
-Copied unchanged below the rule from the review workspace. The frozen inputs it names are `lean/StrongFreeness/Basic.lean`, `Statements.lean` and `Theorems.lean` at commit 573cfc8 of branch `lean`; "this folder" and `mathlib-src/` refer to that workspace, not to this repository. Later rounds left every audited statement unchanged (see `lean/rounds/round-02-03-review.md` and `round-04-review.md`). Findings 1 and 2 of Section 3 were closed in rounds 3 and 4; see [`lean-fidelity-R2.md`](lean-fidelity-R2.md).
+Copied unchanged below the rule from the review workspace. The frozen inputs it names are `lean/StrongFreeness/Basic.lean`, `Statements.lean` and `Theorems.lean` at commit 573cfc8 of branch `lean`; "this folder" and `mathlib-src/` refer to that workspace, not to this repository. Later rounds left every audited statement unchanged (see `lean/rounds/round-02-03-review.md` and `round-04-review.md`). The audit refers to equation (2) of Section 4.1 of the paper as "(4.1)". Findings 1 and 2 of Section 3 were closed in rounds 3 and 4; see [`lean-fidelity-R2.md`](lean-fidelity-R2.md).
 
 ---
 

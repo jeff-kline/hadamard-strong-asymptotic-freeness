@@ -140,7 +140,7 @@ theorem naive_bilinear_le (U : Matrix n n ℂ) (f g : n → ℂ) (α β κ : ℝ
 
 end C
 
-/-! ## D. Signed-permutation factorization (paper: Exact expansion, equation (4.1)) -/
+/-! ## D. Signed-permutation factorization (paper: Section 4.1, Exact expansion, equation (2)) -/
 
 section D
 

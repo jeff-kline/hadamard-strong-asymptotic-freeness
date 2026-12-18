@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.0.0, 17 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Release record](ADMISSION.md)
+**Status.** Release candidate for version 1.0.0, 17 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 The eigenvalues of two Hermitian matrices do not determine the eigenvalues of their sum. The relative orientation of their eigenvectors matters. When that orientation is uniformly random, Voiculescu showed that free probability predicts the limiting eigenvalue distribution of the sum, and of every self-adjoint polynomial in the two matrices. Collins and Male showed that, under suitable assumptions on the inputs, no eigenvalue stays a positive distance from the predicted spectrum.
 
@@ -23,7 +23,7 @@ Before this paper, Voiculescu proved asymptotic freeness in expectation for dete
 - **The signs are needed (Proposition 4).** Take $n\ge4$, the discrete Fourier matrix and a uniform permutation without signs. Let $A_n$ project onto the first $\lfloor n/4\rfloor$ coordinates and let $B_n$ be a projection of the same rank whose range contains the constant vector. Then the norm of the compression equals 1 with probability at least $\lfloor n/4\rfloor/n$, which tends to $1/4$, while the free limit is $3/4$.
 - **The conjugators are not free (Remark 5).** The conclusion concerns the conjugated matrices. The conjugators themselves are not free: for $i\ge1$ they satisfy $(V_iV_0^*)^2=I$.
 - **Two reusable tools.**
-  - A norm bound for word sums (Proposition 5.1): the operator norm of a combination of reduced words of length $l$ in these matrices is at most a polynomial in $l$ times the Hilbert norm of the coefficients, for all large $n$ (depending on $l$). The constant depends only on bounds for the letters, and the bound fails only with summably small probability.
+  - A norm bound for word sums (Proposition 5.1): the operator norm of a combination of reduced words of length $l$ in these matrices is at most a polynomial in $l$ times the Hilbert norm of the coefficients, for all large $n$ (depending on $l$). The constant depends only on bounds for the letters. For each coefficient tensor fixed in advance, the bound fails only with summably small probability.
   - Approximate inverses from finite alphabets (Section 6): for each spectral parameter outside the norm of a polynomial in free variables, one fixed finite set of marginal elements spans every letter of the inverse at all word lengths.
 
 The following are not new.
@@ -51,14 +51,14 @@ Voiculescu proved that deterministic matrices conjugated by independent Haar uni
 
 | Claim | Status |
 |---|---|
-| Theorem 1 and Corollaries 2 and 3 | proved on paper; review outside the drafting process under way |
+| Theorem 1 and Corollaries 2 and 3 | proved on paper; checked by process-separated AI audits; independent human expert review pending |
 | Proposition 4 and Remark 5 | proved on paper |
-| Finite steps of Lemmas 2.1 and 3.1, equation (4.1) and Proposition 4 | checked in Lean 4 ([`lean/`](lean/)) |
+| Finite steps of Lemmas 2.1 and 3.1, equation (2) in Section 4.1, and Proposition 4 | checked in Lean 4 ([`lean/`](lean/)) |
 
 A Lean 4 formalization in [`lean/`](lean/) checks finite steps of the proofs:
 - the norm inequalities behind Lemma 2.1, for one merge and for two arrays;
 - the row, column and entry bounds for chain kernels and their products, and the $\sqrt n$ saving, used in the proof of Lemma 3.1;
-- equation (4.1) in a generic form, for arbitrary functions of the labels;
+- equation (2) of Section 4.1 in a generic form, for arbitrary functions of the labels;
 - for Proposition 4 and every $n\ge4$, that the compression has norm at least one with probability at least $\lfloor n/4\rfloor/n$ for every $B_n$ fixing the constant vector, and norm exactly one on the same event when $B_n$ is an orthogonal projection.
 
 Theorem 1, the corollaries, Remark 5, the results of Sections 5 to 8, the matching and expansion arguments of Sections 3 and 4, and the strong convergence and free-limit value $3/4$ in Proposition 4 are proved or cited on paper, not formalized. The 42 declarations listed in `lean/StrongFreenessAudit.lean` depend only on Lean's standard axioms. Run `make lean` (needs `elan`; downloads the Mathlib cache), or see the CI run named in [VERIFICATION.md](VERIFICATION.md).
