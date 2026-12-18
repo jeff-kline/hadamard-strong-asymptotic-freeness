@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.0.0, 18 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-18.** Tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-strong-asymptotic-freeness/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985), all versions [10.5281/zenodo.25382984](https://doi.org/10.5281/zenodo.25382984). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
 
 The eigenvalues of two Hermitian matrices do not determine the eigenvalues of their sum. The relative orientation of their eigenvectors matters. When that orientation is uniformly random, Voiculescu showed that free probability predicts the limiting eigenvalue distribution of the sum, and of every self-adjoint polynomial in the two matrices. Collins and Male showed that, under suitable assumptions on the inputs, no eigenvalue stays a positive distance from the predicted spectrum.
 
@@ -80,4 +80,8 @@ No result depends on a numerical computation. The diagonal case also has a separ
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. No independent human expert has examined the proofs.
 
-The paper and code are available under GPL-3.0-only. [License](LICENSE)
+## Citation
+
+Jeffery Kline, *Strong asymptotic freeness with less randomness*, version 1.0.0, [doi:10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985). All versions: [doi:10.5281/zenodo.25382984](https://doi.org/10.5281/zenodo.25382984). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+
+The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)

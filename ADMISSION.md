@@ -1,14 +1,14 @@
 # Release record
 
-Current verdict: NOT YET ADMITTED
+**Current verdict: ADMITTED.** Version 1.0.0, 18 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
 
-December 18, 2026. This is the release candidate for version 1.0.0 of *Strong asymptotic freeness with less randomness*. The author approved the title on 17 December 2026. The author approved the abstract, which is also the README introduction, the same day ([approved text](audit/approved-prose-2026-12-17.md)); it replaced two earlier versions approved that day. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
+December 18, 2026. This is the record for version 1.0.0 of *Strong asymptotic freeness with less randomness*. The author approved the title on 17 December 2026. The author approved the abstract, which is also the README introduction, the same day ([approved text](audit/approved-prose-2026-12-17.md)); it replaced two earlier versions approved that day. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL (accepted by the author, 18 December 2026) | See below. |
-| A1 · Claims and verification | PASS (pending final rerun at freeze) | See below. |
-| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI are pending. [Verification](VERIFICATION.md) |
+| A1 · Claims and verification | PASS | See below. |
+| R1 · Reproduction and archive | PASS | `make paper` builds byte-identical PDFs twice, also from a clean `git archive` extraction and from the Zenodo archive; `MANIFEST.sha256` covers every tracked file; Lean CI is green on `main` (run 50295191863, axiom report identical to `evidence/lean-axioms.txt`). GitHub published v1.0.0 on 18 December 2026; the annotated tag `v1.0.0` points to commit b27e23eb4336db2e5e891848ef8888036cca20c7. The GitHub API zipball of the tag, downloaded twice with identical bytes, is `jeff-kline/hadamard-strong-asymptotic-freeness-v1.0.0.zip`, 570235 bytes, SHA-256 5f481decb1ce85b2e472ef357d59515731d6fccbed43e39b35ef52bb738ef8dc; Zenodo record 25382985 (version DOI [10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985), all versions [10.5281/zenodo.25382984](https://doi.org/10.5281/zenodo.25382984), published 2026-12-18) holds a byte-identical file, MD5 056c7d2963cbdfe0ff77bf094ef13753 as reported by Zenodo. A secondary deterministic `git archive` of the tag (SHA-256 714010eb99dac536b628a6d641eceed7383fa1ad516f78fbf19552ddf51a9347) reproduced twice; it is not the provider file. Site entry live on jeff-kline.github.io (commit 68b7cda). [Verification](VERIFICATION.md) |
 
 **P1.** A logged search of 17 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) covered:
 - GitHub repositories and code, with a passing control, including clones of the closest repositories;

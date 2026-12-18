@@ -25,7 +25,7 @@ Neither set has had an independent proof audit. The notes' own review ledgers re
   - Kunisky's Conjecture 1.13 itself was already proved by Jiang (LabmemJiang/kunisky-projection-edges), so it is not reach.
   - The author decides whether to proceed on the result's standalone merits or to hold for a bounded reach check.
 
-## State: CANDIDATE (local), 2026-12-17
+## State: ADMITTED, 2026-12-18 (tag v1.0.0, version DOI 10.5281/zenodo.25382985)
 
 1. Prose checkpoint: the author proposed the title *Strong asymptotic freeness with less randomness* and an abstract (2026-12-17). The coordinator proposed a revision with credit and scope fixes. The final four-paragraph abstract was APPROVED 2026-12-17 (see `approved-prose-2026-12-17.md`, last section); earlier versions are recorded there and in `draft-prose-2026-12-17.md`.
 2. Paper assembly, DONE 2026-12-17: paper/main.tex, 19 pages, builds cleanly with no Type 3 fonts. It has 14 WRITING-FLAGs, listed in reports/writing-log.md; these are the agenda for the end-to-end audit. The coordinator checked Proposition 4 (the sign counterexample): the free limit is 3/4 at alpha=beta=1/4 (c=3/8, D=3/16), and the constant vector maps to e_1. It was earlier planned that a writing lane would transcribe the frozen notes into `paper/main.tex`. The diagonal theorem appears as a corollary of the general theorem, and the separate diagonal proof stays in the record.

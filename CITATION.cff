@@ -8,6 +8,15 @@ authors:
   - family-names: Kline
     given-names: Jeffery
 license: GPL-3.0-only
+date-released: 2026-12-18
+doi: "10.5281/zenodo.25382985"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25382985"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25382984"
+    description: "All versions"
 keywords:
   - free probability
   - strong convergence

@@ -12,4 +12,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 ## Candidate record
 
-The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-17.sha256)). The reading copy `paper/main.pdf` has SHA-256 `3e2cc7a061e4fba97ed3e04875b427ba206fbbce4063e4920d0a5d2176330dea`.
+The working notes given to the reviewers are frozen in [`audit/inputs/`](audit/inputs/) with SHA-256 digests ([inputs](audit/INPUTS-2026-12-17.sha256)). The reading copy `paper/main.pdf` has SHA-256 `d52dd4e3844fbc789e4087cb8c098e42e939d0468fa6c40af466a1641e976f21`. Its title page carries the version DOI; the PDF tagged as v1.0.0, without it, has SHA-256 `3e2cc7a061e4fba97ed3e04875b427ba206fbbce4063e4920d0a5d2176330dea`, and `make paper` on the Zenodo archive reproduces it.

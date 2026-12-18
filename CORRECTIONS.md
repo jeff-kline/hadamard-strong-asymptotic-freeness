@@ -6,4 +6,4 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate, not yet tagged.
+- 1.0.0: admitted 18 December 2026; tag `v1.0.0` (commit b27e23e), version DOI [10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985). The tagged reading copy reads "Draft." on its title page and "Draft" in its running head; the living copy shows the version and the DOI.
