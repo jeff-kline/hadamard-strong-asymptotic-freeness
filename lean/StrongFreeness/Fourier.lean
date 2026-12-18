@@ -158,7 +158,7 @@ section Assembly
 variable {n : ℕ}
 
 theorem permW_mulVec (σ : Equiv.Perm (Fin n)) (v : Fin n → ℂ) :
-    (permW σ).mulVec v = v ∘ σ⁻¹ := by
+    (permW σ).mulVec v = v ∘ ⇑(σ⁻¹) := by
   unfold permW
   exact Matrix.permMatrix_mulVec (σ⁻¹)
 
