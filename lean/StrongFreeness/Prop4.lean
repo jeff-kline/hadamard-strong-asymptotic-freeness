@@ -77,8 +77,8 @@ theorem fourier_norm_eq_one_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fi
       = (dft n * permW σ) * B * (dft n * permW σ)ᴴ := by
     rw [Matrix.conjTranspose_mul, permW_conjTranspose]
     simp only [Matrix.mul_assoc]
-  rw [eP] at hP hPh2 hPi2 ⊢
-  rw [eQ] at hQ hQh hQi ⊢
+  rw [eP] at hP ⊢
+  rw [eQ] at hQ ⊢
   exact fixed_vector_norm_eq_one_aux _ _ _ hv hP hQ hPh2 hPi2 hQh hQi
 
 open Classical in
