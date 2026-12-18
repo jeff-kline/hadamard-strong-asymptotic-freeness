@@ -40,14 +40,12 @@ theorem quarterProj_herm_idem (n : ℕ) :
   constructor
   · unfold Matrix.IsHermitian quarterProj
     rw [Matrix.diagonal_conjTranspose]
-    congr 1
-    funext i
-    split_ifs <;> simp
+    refine congrArg Matrix.diagonal (funext fun i => ?_)
+    by_cases h : (i : ℕ) < n / 4 <;> simp [h]
   · unfold quarterProj
     rw [Matrix.diagonal_mul_diagonal]
-    congr 1
-    funext i
-    split_ifs <;> simp
+    refine congrArg Matrix.diagonal (funext fun i => ?_)
+    by_cases h : (i : ℕ) < n / 4 <;> simp [h]
 
 theorem dft_conjTranspose_mul (n : ℕ) [NeZero n] : (dft n)ᴴ * dft n = 1 := by
   simpa [Matrix.star_eq_conjTranspose] using Matrix.mem_unitaryGroup_iff'.1 (dft_unitary_aux n)
@@ -71,17 +69,17 @@ theorem fourier_norm_eq_one_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fi
         = (permW σ)ᴴ * ((dft n)ᴴ * dft n) * permW σ := by simp only [Matrix.mul_assoc]
       _ = 1 := by rw [dft_conjTranspose_mul, Matrix.mul_one, hW]
   obtain ⟨hAh, hAi⟩ := quarterProj_herm_idem n
-  obtain ⟨hΠh, hΠi⟩ := herm_idem_conj (permW σ) (quarterProj n) hW hAh hAi
+  obtain ⟨hPh2, hPi2⟩ := herm_idem_conj (permW σ) (quarterProj n) hW hAh hAi
   obtain ⟨hQh, hQi⟩ := herm_idem_conj (dft n * permW σ) B hWV hBh hBi
-  have eΠ : permW σ * quarterProj n * (permW σ)ᵀ = permW σ * quarterProj n * (permW σ)ᴴ := by
+  have eP : permW σ * quarterProj n * (permW σ)ᵀ = permW σ * quarterProj n * (permW σ)ᴴ := by
     rw [permW_conjTranspose]
   have eQ : dft n * permW σ * B * (permW σ)ᵀ * (dft n)ᴴ
       = (dft n * permW σ) * B * (dft n * permW σ)ᴴ := by
     rw [Matrix.conjTranspose_mul, permW_conjTranspose]
     simp only [Matrix.mul_assoc]
-  rw [eΠ] at hP hΠh hΠi ⊢
+  rw [eP] at hP hPh2 hPi2 ⊢
   rw [eQ] at hQ hQh hQi ⊢
-  exact fixed_vector_norm_eq_one_aux _ _ _ hv hP hQ hΠh hΠi hQh hQi
+  exact fixed_vector_norm_eq_one_aux _ _ _ hv hP hQ hPh2 hPi2 hQh hQi
 
 open Classical in
 /-- Proposition 4 corollary: at least `(n/4) (n-1)!` permutations make the norm at least one. -/
@@ -114,7 +112,9 @@ theorem fourier_event_count_aux (n : ℕ) (hn : 4 ≤ n) (B : Matrix (Fin n) (Fi
     have hk : (s : ℕ) < n / 4 := (Finset.mem_filter.1 hs).2
     exact (fourier_assembly_aux n hn B hB σ.1 ⟨s, hk, hs0.trans hz.symm⟩).2
   · intro a b h
-    exact Subtype.ext (congrArg Subtype.val h)
+    apply Subtype.ext
+    have h' := congrArg Subtype.val h
+    exact h'
 
 open Classical in
 /-- Real-division form of the event count. -/
