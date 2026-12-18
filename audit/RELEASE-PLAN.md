@@ -39,7 +39,7 @@ Neither set has had an independent proof audit. The notes' own review ledgers re
 
 ## Gates
 
-- P1: delegated full-text pass found NONE LOCATED (see P1-SEARCH-LOG.md). Pre-publication rescan pending.
+- P1: PARTIAL. Full-text pass and pre-publication rescan (2026-12-17) found NONE LOCATED; Scholar and zbMATH not searched.
 - A1: PASS. Codex proof audit VERIFIED; end-to-end audit fixes applied (`reports/fix-log.md`); delta check READY AFTER FIXES, fixes applied (`reports/delta-check.md`); claims-consistency fixes applied.
 - R1: candidate records written; tag, archive and DOI pending.
 

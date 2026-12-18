@@ -6,7 +6,7 @@ December 17, 2026. This is the release candidate draft for version 1.0.0 of *Str
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| P1 · Prior work and attribution | PARTIAL (pre-publication rescan pending) | See below. |
+| P1 · Prior work and attribution | PARTIAL | See below. |
 | A1 · Claims and verification | PASS (pending final rerun at freeze) | See below. |
 | R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF; `MANIFEST.sha256` lists the tracked files. Tag, archive and DOI are pending. [Verification](VERIFICATION.md) |
 
@@ -30,7 +30,7 @@ The following were not performed:
 - the full texts of citing works beyond their abstracts;
 - the Hexagon RSS feed.
 
-The pre-publication rescan will repeat the arXiv, Hexagon, aiXiv and GitHub searches.
+A pre-publication rescan the same day ([report](audit/reports/p1-rescan-2026-12-17.md)) found nothing relevant. It covered the arXiv listings (math.PR for December 2026, and recent math.OA and math.FA), arXiv API queries, the Hexagon feed, aiXiv, GitHub code and repository searches (with a passing control), and recent works citing Anderson and Farrell. The Hexagon feed held only its latest items, so the earlier December Hexagon coverage rests on the listing pages screened in the first search. Google Scholar, zbMATH and citing works' full texts remain unsearched, so P1 stays PARTIAL; the author's acceptance of that is pending.
 
 **A1.**
 - **Proof audit of the frozen notes.** A cross-provider audit (OpenAI Codex, maximum reasoning effort; [report](audit/reports/codex-proof-audit.md)) first attempted an isolated attack on the statements and did not break them. It then verified every component of both proofs: the norm bound for words, the graph estimate, the closed-walk estimate, the norm bound, the transfer, the completion and the diagonal theorem.

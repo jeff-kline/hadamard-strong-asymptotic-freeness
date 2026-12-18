@@ -40,3 +40,7 @@ The report is `reports/priority.md` (69 lines), checked on disk by the coordinat
   - Downloaded and grepped for strong convergence, norm convergence, Collins–Male and "Hadamard analogue".
   - The only operator-norm hits are definitions and topology remarks. There is no strong-convergence statement.
 - **NOT PERFORMED:** arXiv export-API title searches (they returned empty), Google Scholar, zbMATH, and citer full texts beyond their abstracts.
+
+## Pre-publication rescan, 2026-12-17
+
+A delegated rescan filled the gaps of the first pass; its table of 21 searches is in [reports/p1-rescan-2026-12-17.md](reports/p1-rescan-2026-12-17.md). Verdicts: general NONE LOCATED, diagonal NONE LOCATED, tools NONE LOCATED. Not performed: Hexagon RSS coverage before the feed's latest items; Semantic Scholar (rate-limited; OpenAlex used); math.OA and math.FA listings before 11 December.
