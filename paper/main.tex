@@ -1,0 +1,528 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Strong asymptotic freeness with less randomness},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Strong asymptotic freeness with less randomness}
+\fancyhead[R]{\small\color{ink}Draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition*}[lemma]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarkx}[lemma]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries Strong asymptotic freeness with less randomness}
+\author{Jeffery Kline}
+\date{December 17, 2026\\[3pt]\small Draft.}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+The eigenvalues of two Hermitian matrices do not determine the eigenvalues of their sum; the relative orientation of their eigenvectors matters. When that orientation is uniformly random, Voiculescu showed that free probability predicts the limiting spectrum of the sum, and of every self-adjoint polynomial in the two matrices, as the dimension grows. Collins and Male showed that, in addition, no eigenvalue strays outside the predicted spectrum.
+
+We show that the same spectral predictions hold with far less randomness. A fixed complex Hadamard matrix and a random signed permutation suffice, about $n\log_2 n$ random bits.
+
+Anderson and Farrell proved that this construction gives the predicted limiting distributions. Such convergence can miss a persistent exceptional eigenvalue, and they asked for a Hadamard analogue of Collins and Male's theorem.
+
+We prove such an analogue. For strongly convergent deterministic inputs, the resulting matrices converge almost surely in normalized trace and in the operator norm of every fixed noncommutative polynomial. Each input may be a finite tuple of noncommuting matrices. More than two tuples are handled by adding random diagonal signs, as in Anderson and Farrell's construction. The Hadamard matrix may be replaced by any unitary whose entries have absolute value at most $n^{-1/2+o(1)}$. Without the random signs the conclusion fails for the discrete Fourier matrix. The proof bounds the norm of a sum of words of length $l$ by a polynomial in $l$, and builds inverses at every word length from one fixed finite set of elements of each matrix algebra.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let $A_n$ and $B_n$ be Hermitian matrices of order $n$ whose eigenvalue distributions converge to compactly supported limits $\mu_A$ and $\mu_B$, with no eigenvalue staying away from the limiting supports. Rotate $B_n$ by a uniformly random (Haar) unitary $V$. Voiculescu~\cite{Vo} showed that the eigenvalue distribution of $A_n+VB_nV^*$ then converges to the free additive convolution $\mu_A\boxplus\mu_B$, and Collins and Male~\cite{CM} showed that, almost surely, no eigenvalue of the sum stays away from the support of $\mu_A\boxplus\mu_B$. This paper proves the same two conclusions for the rotation $V_n=W_n^*U_nW_n$, where $U_n$ is a fixed complex Hadamard matrix divided by $\sqrt n$ and $W_n$ is a uniform random signed permutation matrix (Corollary~\ref{cor:two}). The same holds for every self-adjoint polynomial in $A_n$ and $V_nB_nV_n^*$, for tuples of noncommuting matrices in place of $A_n$ and $B_n$, and for several tuples conjugated together (Theorem~\ref{thm:main}). The rest of this section makes these statements precise.
+
+Let $\tau_n=n^{-1}\Tr$ denote the normalized trace on $n\times n$ matrices and $\|\cdot\|$ the operator norm. A sequence of tuples of $n\times n$ matrices \emph{converges strongly} in star distribution to a tuple in a unital $C^*$-algebra with a faithful tracial state $\tau$ if, for every noncommutative star polynomial $P$, the normalized traces $\tau_n(P)$ converge to $\tau(P)$ and the operator norms $\|P\|$ converge to the norm of $P$ evaluated at the limiting tuple. Trace convergence alone does not control the norm: a single eigenvalue of a self-adjoint polynomial that stays away from the limiting spectrum is invisible to every fixed normalized moment.
+
+Voiculescu~\cite{Vo} proved that deterministic matrices with limiting distributions, conjugated by independent Haar unitary matrices, are asymptotically free in normalized trace. % WRITING-FLAG 1
+Collins and Male~\cite[Theorem~1.4]{CM} proved that independent Haar unitary matrices, adjoined to deterministic matrices that converge strongly, give strong convergence to free variables. In particular, deterministic matrices conjugated by independent Haar unitaries are strongly asymptotically free.
+
+A Haar unitary is a continuous random object. By contrast, a uniform signed permutation of order $n$ is one of $2^n n!$ matrices, so it costs $\log_2(2^n n!)=n\log_2 n+O(n)$ random bits, and each random diagonal sign matrix costs $n$ further bits.
+
+Anderson and Farrell~\cite{AF} found many structured random unitary ensembles that produce asymptotic freeness in normalized trace by conjugation. Their Corollary~3.2~\cite[p.~6]{AF} states that if $H^{(N)}$ is a deterministic complex Hadamard matrix of order $N$, $W^{(N)}$ is a uniformly distributed random signed permutation matrix and $D^{(N)}_i$, $i\in I$, are independent uniformly distributed random diagonal sign matrices independent of $W^{(N)}$, then the family
+\[
+ \{W^{(N)}\}\cup\{N^{-1/2}H^{(N)}W^{(N)}\}\cup\{D^{(N)}_iN^{-1/2}H^{(N)}W^{(N)}\}_{i\in I}
+\]
+is asymptotically liberating. Their Corollary~3.7~\cite[p.~8]{AF} states that if $X^{(N)}$ and $Y^{(N)}$ are diagonal matrices of independent samples of a bounded pair $(X,Y)$ of real random variables, then $X^{(N)}$ and $N^{-1}H^{(N)}Y^{(N)}H^{(N)*}$ are asymptotically free; the only randomness is in the samples. In their final section they write~\cite[$\S$8, p.~25]{AF}: ``Corollaries 3.2 and 3.7 suggest the interesting problem of proving a `Hadamard analogue' of the strong convergence result of [10]. New tools may have to be developed to solve this problem since there is no obvious analogue of the slick method used in [10].'' Their reference~[10] is Collins and Male~\cite{CM}.
+
+This paper proves such an analogue for the conjugated-family interpretation of both settings.
+
+\subsection{The main theorem}
+Throughout, $U_n$ is a deterministic complex unitary matrix of order $n$ with
+\begin{equation}\label{eq:flat}
+ \max_{a,b}|(U_n)_{ab}|\le \frac{K_n}{\sqrt n},\qquad 1\le K_n=n^{o(1)}.
+\end{equation}
+Every complex Hadamard matrix divided by $\sqrt n$ satisfies~\eqref{eq:flat} with $K_n=1$. Let $W_n$ be a uniform random signed permutation matrix, that is, a uniform permutation matrix multiplied by an independent diagonal matrix of independent fair signs. Independently of $W_n$, let $D_{1,n},\ldots,D_{b,n}$ be diagonal matrices whose diagonal entries are mutually independent fair signs, and put $D_{0,n}=I$. The \emph{conjugators} are
+\[
+ V_{*,n}=W_n,\qquad V_{i,n}=D_{i,n}U_nW_n\quad(0\le i\le b).
+\]
+The same matrix $W_n$ is used for the whole family. No independence across sizes $n$ is required.
+
+\begin{theorem}\label{thm:main}
+Let $U_n$, $W_n$ and $D_{i,n}$ be as above. For each of the finitely many indices $i\in\{*,0,1,\ldots,b\}$, let $T_{i,n}$ be a fixed finite tuple of deterministic complex $n\times n$ matrices that converges strongly in star distribution to a tuple $t_i$ in a unital $C^*$-algebra $\A_i$ with faithful tracial state $\tau_i$. No commutativity is required within a tuple, and no joint convergence across distinct tuples is required. Embed the limiting tuples as free families in the reduced free product $(\A,\tau)=*_i(\A_i,\tau_i)$. Then almost surely
+\[
+ \bigl(V_{i,n}T_{i,n}V_{i,n}^*\bigr)_i\longrightarrow(t_i)_i
+\]
+strongly in star distribution, where conjugation acts on every member of the indicated tuple. The convergence includes polynomials with fixed matrix coefficients: for every $D\ge1$ and every star polynomial $P$ with coefficients in $M_D(\C)$, the normalized traces $(\mathrm{tr}_D\otimes\tau_n)(P)$ and the norms $\|P\|$ converge to $(\mathrm{tr}_D\otimes\tau)(P(t))$ and $\|P(t)\|$, where $\mathrm{tr}_D$ is the normalized trace on $M_D(\C)$ and $t=(t_i)_i$. The assertion is for each preselected array of tuples.
+\end{theorem}
+
+Theorem~\ref{thm:main} upgrades the conjugated-family conclusion of Anderson and Farrell's Proposition~2.6~\cite{AF} for the specific ensemble of their Corollary~3.2: the new content is the convergence of operator norms, for arbitrary deterministic inputs and noncommuting tuples.
+
+\begin{corollary}\label{cor:two}
+Let $A_n$ and $B_n$ be deterministic Hermitian $n\times n$ matrices. Suppose that each has a compactly supported limiting spectral distribution, $\mu_A$ and $\mu_B$, and that every eigenvalue of $A_n$ (respectively $B_n$) lies within distance $o(1)$ of the support of $\mu_A$ (respectively $\mu_B$), uniformly. Put $V_n=W_n^*U_nW_n$. Then almost surely the pair
+\[
+ A_n,\qquad V_nB_nV_n^*
+\]
+converges strongly to a free pair $(a,b)$ with laws $\mu_A$ and $\mu_B$. In particular, for every $\eps>0$, almost surely every eigenvalue of $A_n+V_nB_nV_n^*$ eventually lies within distance $\eps$ of the support of the free additive convolution $\mu_A\boxplus\mu_B$.
+\end{corollary}
+
+\begin{corollary}\label{cor:diag}
+Let $U_n$ satisfy~\eqref{eq:flat}. Let $(X_i,Y_i)_{i\ge1}$ be independent copies of a bounded pair of real random variables; the two coordinates may be arbitrarily dependent, including $X_i=Y_i$. Put
+\[
+ A_n=\diag(X_1,\ldots,X_n),\qquad B_n=U_n\diag(Y_1,\ldots,Y_n)U_n^*.
+\]
+Let $a,b$ be freely independent self-adjoint elements with the laws of $X$ and $Y$ in a tracial $C^*$-probability space with faithful trace $\tau$. Almost surely, for every noncommutative complex star polynomial $P$,
+\[
+ \tau_n(P(A_n,B_n))\to\tau(P(a,b)),\qquad \|P(A_n,B_n)\|\to\|P(a,b)\|.
+\]
+No independence across dimensions is necessary, and the conclusion holds also for fixed matrix coefficients. The same conclusion holds if instead the inputs are two deterministic uniformly bounded real lists $x^{(n)},y^{(n)}$ of length $n$, subjected to one common uniform random permutation before forming $A_n=\diag(x^{(n)})$ and $B_n=U_n\diag(y^{(n)})U_n^*$, provided each list's empirical measure converges weakly to a compactly supported law and each entry lies within distance $o(1)$ of that law's support, uniformly over the list. No convergence of the joint empirical measures is needed.
+\end{corollary}
+
+Corollary~\ref{cor:diag} is the strong form of Anderson and Farrell's Corollary~3.7, including dependent pairs. The signs in $W_n$ cannot be dropped.
+
+\begin{proposition}\label{prop:signs}
+Let $n\ge4$, let $U_n$ be the normalized discrete Fourier matrix, and let $W_n$ be a uniform permutation matrix without signs. Let $A_n$ be the projection onto the first $\lfloor n/4\rfloor$ coordinates and $B_n$ any projection of the same rank whose range contains the constant vector. Then with probability at least $\lfloor n/4\rfloor/n$, which tends to $1/4$, the norm of the compression $(W_nA_nW_n^*)(U_nW_nB_nW_n^*U_n^*)(W_nA_nW_n^*)$ equals one, whereas the corresponding free limit has norm $3/4$. In particular, the norm convergence of Theorem~\ref{thm:main} fails, already in probability, for this example.
+\end{proposition}
+
+\begin{remark}\label{rem:conj}
+Theorem~\ref{thm:main} concerns the matrices after conjugation. The conjugators themselves do not behave as independent Haar unitaries: for $i\ge1$,
+\[
+ (V_{i,n}V_{0,n}^*)^2=(D_{i,n}U_nW_nW_n^*U_n^*)^2=D_{i,n}^2=I.
+\]
+So the assertion corresponding to Collins and Male's Theorem~1.4 for the conjugators themselves is false. Theorem~\ref{thm:main} is also not a theorem for every abstract asymptotically liberating ensemble.
+\end{remark}
+
+\subsection{Method and earlier work}
+The trace result for normalized Hadamard matrices has prior foundations in Anderson and Farrell~\cite[$\S\S$2--3]{AF} and Vazquez-Becerra~\cite[Lemma~6]{VB}; the trace (moment) form of Theorem~\ref{thm:main} is due to Anderson and Farrell.
+
+The proof has three parts. First, a high trace moment of a sum of reduced words is expanded in the two bases. The uniform permutation contributes two sums with distinct labels, one involving the deterministic inputs and one involving the transitions $U_n$ and $U_n^*$ between bases (Section~\ref{sec:graph}). After the distinctness restrictions are removed separately, the graph of the inputs is Eulerian and its components are bounded by the Eulerian case of Mingo and Speicher's graph sum estimate~\cite[Theorem~6(1)]{MS}. Collapsing these components gives a closed walk in the transition graph, which is controlled by the marked chain and matching method of Jiang and Xu~\cite[$\S$5]{JX} (Section~\ref{sec:walk}). Second, the operator norm of an arbitrary combination of reduced words of length $l$, with a coefficient tensor of Hilbert norm one, is bounded by a polynomial in $l$, uniformly in the dimension (Section~\ref{sec:words}). The number of different colored words grows exponentially in $l$; the bound avoids an exponential loss by keeping one coefficient tensor for each factor of the trace moment and contracting the tensors together. Third, for several noncommuting inputs the number of letters needed within one marginal can grow with the power, so the usual passage from polynomial bounds to norm convergence does not apply directly. Instead, for each spectral parameter outside the norm of the limiting polynomial, one fixed finite set of marginal elements spans every letter of an approximate inverse at all reduced lengths (Section~\ref{sec:transfer}).
+
+The third part may be of independent interest. Let $T$ be a polynomial in free variables from finitely many tracial $C^*$-algebras, of degree at most $d$, and let $|t|^d\|T\|<1$. The inverse $(1-t^dT)^{-1}$ expands in reduced words of every length, and a priori its letters could range over an infinite-dimensional part of each marginal algebra. Section~\ref{sec:transfer} shows that one finite-dimensional subspace of each marginal algebra contains every letter of the inverse, at every word length. The proof writes the inverse as an entry of the inverse of a fixed-size matrix with marginal entries, factors that matrix near $t=0$ by the inverse function theorem, and extends the dimension bound to the whole disk by the identity theorem for analytic functions. Truncating the expansion then gives approximate inverses over a fixed finite alphabet, to which the polynomial norm bound applies.
+
+For norm inequalities on the reduced free product see Ricard and Xu~\cite{RX}; the finite-dimensional approximation here must control the matrices before taking that limit. For the diagonal model with \emph{independent two-point} inputs, the norm conclusion already follows from results on projections: Jiang~\cite[Theorem~1.1]{Ji} for flat restrictions, and Jiang and Xu~\cite[Theorem~4.1 and $\S$7.2]{JX}. When each marginal algebra is a fixed finite-dimensional algebra, as for finitely valued diagonal inputs, polynomial norm bounds followed by high powers give norm convergence by the usual rapid decay argument; compare van Handel~\cite[Lemma~2.26 and its proof]{vH}. With several noncommuting inputs this passage is replaced by the approximate inverses of Section~\ref{sec:transfer}. No separate priority claim is made for linearization or for the individual tools. The contributions proposed here are the combined signed-permutation count, the polynomial bound for sums of many colored words, and the inverse argument for arbitrary tuples.
+
+\sub{Organization} Section~\ref{sec:prelim} fixes notation for reduced free products and proves a contraction bound for tensor networks. Section~\ref{sec:walk} proves the closed-walk estimate, Section~\ref{sec:graph} the signed-permutation graph estimate, and Section~\ref{sec:words} the norm bound for alternating words. Section~\ref{sec:transfer} constructs approximate inverses from finite alphabets. Section~\ref{sec:proof} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:two}, Section~\ref{sec:diag} proves Corollary~\ref{cor:diag}, and Section~\ref{sec:signs} proves Proposition~\ref{prop:signs}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\sub{Reduced free products} Let $(\A_i,\tau_i)$, for $i$ in a finite index set, be unital $C^*$-algebras with faithful tracial states, and let $H_i=L^2(\A_i,\tau_i)\ominus\C1$. Write $\A_i^\circ=\{x\in\A_i:\tau_i(x)=0\}$. The reduced free product $(\A,\tau)=*_i(\A_i,\tau_i)$ acts on
+\[
+ L^2(\A,\tau)=\C1\oplus\bigoplus_{l\ge1}\ \bigoplus_{i_1\ne i_2\ne\cdots\ne i_l}H_{i_1}\otimes\cdots\otimes H_{i_l},
+\]
+where only adjacent indices are required to differ, and $\tau$ is the vector state of $1$. The index $i$ of a marginal algebra is called its \emph{color}. A \emph{reduced word} of length $l$ is a product $x_1\cdots x_l$ with $x_k\in\A_{i_k}^\circ$ and successive colors distinct; it corresponds to the simple tensor $x_1\otimes\cdots\otimes x_l$. An \emph{alphabet} for color $i$ is a finite family of elements of $\A_i^\circ$, its \emph{letters}, orthonormal for $\tau_i$. Reduced words in letters, together with $1$, are orthonormal in $L^2(\A,\tau)$: in the inner product of two words, different adjacent colors at the join give zero, while equal colors give a scalar contraction plus a centered term with vanishing trace by freeness, and one continues with the shorter words. A finite linear combination of reduced words of length $l$ in letters is described by a \emph{coefficient tensor} indexed by colored words of length $l$; its norm in $L^2(\A,\tau)$ is the Hilbert norm of the coefficient tensor. Since the marginal traces are faithful, finite sums of reduced words have unique coefficients in $L^2(\A,\tau)$.
+
+\sub{Matrices} For $n\times n$ matrices, $\Tr$ is the unnormalized trace, $\tau_n=n^{-1}\Tr$ the normalized trace and $\langle X,Y\rangle=\tau_n(X^*Y)$ the normalized Hilbert--Schmidt inner product. On the matrix side a \emph{color} is a conjugator together with its input tuple, and a \emph{reduced product} is a product of conjugated letters in which successive colors are distinct. For an $n\times n$ matrix $C$ we write $C^{\mathrm{dg}}$ for its diagonal part and $C^{\mathrm{off}}=C-C^{\mathrm{dg}}$ for its off-diagonal part; both have operator norm at most $2\|C\|$. A complex array $c$ has Hilbert norm $\|c\|_2=(\sum|c_\alpha|^2)^{1/2}$. We write $(n)_v=n(n-1)\cdots(n-v+1)$ for the falling factorial.
+
+\sub{The sequence quotient} Let $\mathcal Q$ be the quotient of the $C^*$-algebra of bounded sequences $(X_n)_n$, with $X_n$ an $n\times n$ matrix, by the ideal of sequences tending to zero in norm. The norm of the class of $(X_n)$ in $\mathcal Q$ is $\limsup_n\|X_n\|$. For fixed $D$, the amplification $M_D(\mathcal Q)$ is the quotient of the amplified sequences, since membership in the norm-null ideal is entrywise.
+
+\sub{Contraction of tensor networks} The following bound is used twice.
+
+\begin{lemma}\label{lem:network}
+Consider finitely many complex arrays $c_1,\ldots,c_m$, each with finitely many legs, where each leg ranges over an orthonormal basis of a finite-dimensional Hilbert space. Suppose every leg is paired with a leg of a \emph{different} array through a bilinear or sesquilinear form of norm at most one. Then the full contraction $\Lambda$ satisfies $|\Lambda|\le\prod_t\|c_t\|_2$.
+\end{lemma}
+
+\begin{proof}
+Merge two arrays $c,c'$ that share legs, taking all legs between them at once. Flatten each of $c$ and $c'$ as a matrix from its shared legs to the rest. The contracted array is then a matrix product with the tensor product of the pairing maps between the two matrices, and this tensor product is a contraction. Hence the Hilbert norm of the merged array is at most $\|c\|_2\|c'\|_2$, for bilinear pairings with complex entries as well. Merging never creates a leg paired with the same array, because all shared legs are contracted simultaneously. Continue component by component until scalars remain; the scalar of each component is bounded by the product of the norms of its arrays.
+\end{proof}
+
+\section{The closed-walk estimate}\label{sec:walk}
+
+In this section $U$ is an $n\times n$ complex unitary with entries bounded by $K/\sqrt n$, where $1\le K=n^{o(1)}$, and $L=O(\log^2n)$. A cyclically alternating trace of length $2\le r\le L$ is expanded in its two bases. Its transitions $V_1,\ldots,V_r$ alternate between $U$ and $U^*$, including across the seam. Let $\pi$ be a partition of the slots $\{1,\ldots,r\}$ into blocks of size at least two, and write $b_i$ for the block containing slot $i$. Define the unnormalized weight
+\[
+ W(\pi)=\sum_{a:\pi\to[n]}\ \prod_{i=1}^r(V_i)_{a(b_i),a(b_{i+1})},\qquad b_{r+1}=b_1.
+\]
+The sum allows all assignments, including coincidences of labels of different blocks.
+
+The multigraph of $\pi$ has the blocks as vertices and one undirected edge occurrence $\{b_i,b_{i+1}\}$ for each $i$, loops allowed. The sequence $b_1,\ldots,b_r$ is a closed walk that visits each vertex $v$ exactly $t_v=|v|$ times. Put
+\[
+ d=\sum_v(t_v-2),
+\]
+let $s$ count the unordered nonloop edges of multiplicity one joining two vertices with $t_v=2$, and put $j=1+d+s$. Single loops are handled separately by the degree sum. A \emph{closed segment} of the walk is a stretch $b_p,b_{p+1},\ldots,b_q$ with $q>p$ and $b_p=b_q$; it \emph{meets} a set of marked visits if one of the visits at positions $p,\ldots,q$ is marked.
+
+\begin{lemma}\label{lem:walk}
+With constants in $O(\cdot)$ absolute:
+\begin{enumerate}
+\item[(i)] at given $r,d,s$ there are at most $(2L)^{O(j)}$ partitions $\pi$;
+\item[(ii)] in each walk one can mark $O(j)$ visits so that every closed segment of positive length meets a mark, endpoints included;
+\item[(iii)] $|W(\pi)|\le K^{O(j)}n^{-d/2-s/64}$. \hfill (C)
+\end{enumerate}
+\end{lemma}
+
+% WRITING-FLAG 2
+In Section~\ref{sec:graph} parts (i) and (ii) are applied to a compressed walk whose vertices are visited at least twice; their proof below does not use the transitions.
+
+\begin{proof}
+\emph{Marks.} Mark all vertices visited at least three times; they account for at most $3d$ visits. Mark both endpoints of every nonloop edge of multiplicity one. At most $6d$ such edges touch vertices visited at least three times. Mark one arbitrary vertex as well. At an unmarked vertex the four incidences can be two double edges to distinct neighbours, one quadruple edge, or one loop and one double edge; two loops would exhaust the tour at a single vertex. A quadruple edge forces a neighbour visited at least three times unless the whole tour uses just that edge. Mark the quadruple cases too. In the loop-and-double case the vertex is a leaf in the underlying simple graph, obtained by discarding loops and identifying parallel edges. In that graph unmarked vertices have degree one or two, so by connectedness and the degree sum there are at most as many unmarked leaves as incidences at marked vertices. Mark all such leaves. % WRITING-FLAG 3
+This costs $O(j)$ visits in total.
+
+\emph{Chains.} The remaining double edges through unmarked vertices form chains between marks, and there are $O(j)$ chains. An immediate reversal at an interior vertex exhausts the two traversals of one neighbour edge and forces a reversal on the other side at its second visit. Two such interior vertices on one chain would trap the intervening edge occurrences in a separate closed tour, which is impossible for the single cyclic tour. Mark these reversals. Split chains returning to the same mark at an interior vertex if necessary. Now each remaining chain is a simple path traversed straight through twice, and every closed segment of positive length contains a marked visit. This proves (ii).
+
+\emph{Coding.} Record the marked graph, the chain lengths, the order and directions of the $O(j)$ traversals and of the remaining edge occurrences, and the root offset. This costs at most $(2L)^{O(j)}$ choices and determines the partition up to irrelevant block names. This proves (i).
+
+\emph{Matching.} Use adjacency in the underlying simple graph. Select an induced matching of size at least $s/32$ among the $s$ single nonloop edges: after choosing an edge, delete the candidates incident to either endpoint or to any of their other neighbours. At most eight vertices of interest touch at most four candidates each. Mark all neighbours of selected endpoints too, splitting chains as necessary; selected endpoints were already marked. If a selected endpoint has a loop, put that factor into the vector for that endpoint as a function of its label. This does not change the number of factors or their entry bounds.
+
+\emph{Bound.} With the other labels fixed, the six other incidences at a matched pair give separate vectors on its two endpoints. More precisely, let $b$ be the number of other edge occurrences touching the pair, counting a loop only once. Since the transition on the matched edge has operator norm one, the sum over the two labels is at most $n(K/\sqrt n)^b$, in place of the naive $n^2(K/\sqrt n)^{b+1}$. There is no coupling between different selected pairs. Along an unmarked chain, each double edge is bounded in absolute value by a product of two absolute unitary entries viewed in the same path direction. By the Cauchy--Schwarz inequality this matrix has row and column sums at most one, and its entries are at most $K^2/n$, even if the two orientations of the transitions differ. Hence summing the interior labels of any chain with fixed endpoints costs at most $K^2/n$. This preserves the naive power of $n$ and leaves only $O(j)$ powers of $K$. The remaining $O(j)$ edge occurrences use the entry bound. The naive power is $n^{|\pi|-r/2}=n^{-d/2}$, and every selected pair saves a factor at least $\sqrt n$ up to a power of $K$. This proves (C).
+\end{proof}
+
+The graph method here is due to Jiang and Xu~\cite[$\S$5]{JX}. Their proof counts marked chains, selects an induced matching and gains a square root per matched edge by a bilinear estimate. Here the assignments are unrestricted, mixed orientations of complex unitary transitions are allowed, and the marks are retained for the coefficient contractions of Section~\ref{sec:words}.
+
+\section{The signed-permutation graph estimate}\label{sec:graph}
+
+Unnormalized traces are used in this section. Fix an $n\times n$ complex unitary $U$ with maximum entry $K/\sqrt n$, where $1\le K=n^{o(1)}$. Let $W$ be one uniform signed permutation, with independent fair signs. Let $D_1,\ldots,D_b$ be independent diagonal matrices of independent fair signs, independent of $W$, and put $D_0=I$. Write $\delta_i\in\F_2^b$ for the indicator vector of the index $i$ (the character of $D_i$), with $\delta_0=0$.
+
+Consider a cyclic product of $r\le L=O(\log^2n)$ \emph{slots}
+\[
+ D_{a_i}WC_iW^*D_{b_i}\qquad(1\le i\le r),
+\]
+with one deterministic \emph{transition} $V_i\in\{U,U^*\}$ between slot $i$ and slot $i+1$, cyclically. Each $C_i$ is deterministic with $\|C_i\|\le B$, where $B\ge2$, and $C_i$ is required to be traceless if $a_i=b_i$. The \emph{tag} of slot $i$ is $\delta_{a_i}+\delta_{b_i}$. The transitions are fixed in the application once the alternating slots are laid out. We bound
+\[
+ \E\Tr\prod_{i=1}^r\bigl(D_{a_i}WC_iW^*D_{b_i}V_i\bigr)
+\]
+and, more importantly, describe its pair factors.
+
+\subsection{Exact expansion}
+Each slot $i$ has a left endpoint $(i,L)$ and a right endpoint $(i,R)$. The matrix $C_i$ joins them by an \emph{input edge}, and the transition $V_i$ goes from $(i,R)$ to $(i+1,L)$. Expanding the trace assigns to every endpoint a label in $[n]$ on the transition side and, through the permutation, a label on the input side. Partition the $2r$ endpoints by exact equality of their labels, obtaining a partition $\pi$ with $v$ blocks, which we call vertices. This partition is the same before and after the permutation. By the signs of $W$, every vertex must contain an even number of endpoints. By the signs of the $D_k$, the sum in $\F_2^b$ of the characters of the endpoints at every vertex must be zero, where $(i,L)$ carries $\delta_{a_i}$ and $(i,R)$ carries $\delta_{b_i}$. % WRITING-FLAG 4
+When both tests are satisfied, the contribution of $\pi$ equals
+\begin{equation}\label{eq:twosums}
+ \frac{1}{(n)_v}\Biggl(\sum_{x:\pi\hookrightarrow[n]}\prod_iC_i[x_{i,L},x_{i,R}]\Biggr)\Biggl(\sum_{y:\pi\hookrightarrow[n]}\prod_iV_i[y_{i,R},y_{i+1,L}]\Biggr).
+\end{equation}
+Here $x_{i,L}$ denotes the label of the vertex of the endpoint $(i,L)$, the sums run over injective labelings of the vertices, and $1/(n)_v$ is the probability that the uniform permutation carries the first injection to the second. Signs are tested only on $\pi$.
+
+Replace every input matrix on a nonloop edge of $\pi$ by its off-diagonal part, and on every loop by its diagonal part. This is exact before injectivity is removed, and all operator norms are at most $2B$. Remove injectivity on the two sides separately by ordinary partition inversion. Write $\rho$ and $\sigma$ for coarsenings of $\pi$ on the input and transition sides respectively, with unrestricted label sums, and put
+\[
+ a=v-|\rho|,\qquad e=v-|\sigma|.
+\]
+The two M\"obius coefficients together have magnitude at most $(2L)^{a+e}$, by the product of $(t-1)!$ over merged classes of size $t$. Discard immediately every $\rho$ that identifies the two endpoints of a nonloop input edge of $\pi$; that summand is identically zero because the input matrix on this edge has zero diagonal. For fixed $\pi$ the number of choices of $(\rho,\sigma)$ is at most $(2L)^{2(a+e)}$, by pairwise merges.
+
+\subsection{Input components}
+Every connected component of the input graph on $\rho$ is Eulerian, since each vertex of $\rho$ is a union of vertices of $\pi$, each containing an even number of endpoints.
+
+\begin{lemma}\label{lem:euler}
+A component with $q$ input edges has unrestricted label sum bounded in absolute value by $n(2B)^q$.
+\end{lemma}
+
+\begin{proof}
+Follow an Euler circuit, transposing matrices when an edge is traversed backwards. Fix a starting label. At each first visit to a repeated vertex, save its label in an ancillary tensor factor by the isometry $e_i\mapsto e_i\otimes e_i$. At revisits, check agreement with that register by the coordinate equality projection, using the adjoint copy map at the last visit to erase it. Use the initial and final occurrences of the starting label as boundary vectors, checking any intermediate visits there against the fixed label. The resulting scalar is the specified sum, and the extra maps are contractions. Sum over the initial label. This is the Eulerian case of the graph sum bound of Mingo and Speicher~\cite[Theorem~6(1)]{MS}.
+\end{proof}
+
+A component with one edge vanishes. Indeed its original edge is a loop, since a sole nonloop edge violates evenness, and the sign test forces its tag to be zero, so its matrix is traceless. Write $c$ for the number of components and $d=r-2c\ge0$. Components with more than two edges contain at most $3d$ slots in total. A component with two edges on $\rho$ is one of the following.
+\begin{itemize}
+\item Two loops on one vertex. On $\pi$ these may have shared that vertex, or have been two separate loops joined by $\rho$.
+\item Two parallel nonloop edges. The two endpoints each have degree two, so neither vertex was split on $\pi$.
+\end{itemize}
+In either case the input factor, after the factor $n$ is removed, is a normalized Hilbert--Schmidt bilinear pairing of the diagonal parts or of the off-diagonal parts of the two slot matrices, possibly with a transpose. The two slots have the same tag, since the character parity sums to zero over the component; this is a necessary condition, even when additional individual tests apply. These \emph{pair factors} are retained for the coefficient calculation in Section~\ref{sec:words}.
+
+\subsection{Transition estimate}
+Count multiplicity on unordered vertex pairs irrespective of direction. Let $s$ count the single nonloop transition edges on $\pi$ between vertices belonging to two-edge input components on $\rho$, allowing both vertices to lie in the same component. These endpoints have transition degree at most four.
+
+\begin{lemma}\label{lem:G}
+The unrestricted transition sum on $\sigma$ is at most
+\begin{equation}\label{eq:G}
+ n^{v-e-r/2}\,K^{O(1+d+s+e)}\,n^{-(s-8e)_+/64}. \tag{G}
+\end{equation}
+Here and below, factors polynomial in $L$ per exceptional position are harmless.
+\end{lemma}
+
+\begin{proof}
+At most $2e$ vertices of $\pi$ participate in a nontrivial transition merge. They destroy at most $8e$ of the specified single edges. The others are still single, since neither endpoint was merged. Select an induced matching of at least $(s-8e)_+/32$ among these remaining edges, using adjacency in the entire underlying simple graph: the two endpoint neighbourhoods together have at most eight vertices, each incident to at most four eligible edges. With the other labels fixed, the bilinear bound saves at least $\sqrt n$ from the naive estimate per selected pair, as in the proof of Lemma~\ref{lem:walk}. Loops count as one factor and can be absorbed into the corresponding endpoint vector.
+
+For the powers of $K$, initially mark every vertex of a large input component (one with more than two edges), every endpoint of a counted single edge, every vertex taking part in a transition merge, and their neighbours on the transition side. This marks $O(d+s+e)$ incidences, since all vertices outside the large input components and the merges have degree at most four and the exceptional total degree is $O(d+e)$. One may first apply the matching bound conditionally on the other labels, charging its incident factors separately. The chain description in Section~\ref{sec:compressed} justifies the remaining estimate. % WRITING-FLAG 5
+\end{proof}
+
+\subsection{Compressed walk and decorations}\label{sec:compressed}
+Collapse each input component of $\rho$ to one vertex. The cyclic list of slots now visits each compressed vertex as many times as the component has edges, with the transitions as edges. Mark the large vertices and the endpoints of each single nonloop compressed edge. The latter edges between two small components are counted by $s$, since they were single on $\pi$ too. Edges touching large components have only $O(d)$ occurrences. The coding argument of Lemma~\ref{lem:walk} therefore gives at most $(2L)^{O(1+d+s)}$ compressed partitions, with $O(1+d+s)$ marked visits. It also marks the leaves, the reversals and the cuts of chains returning to a mark. Every nonempty closed segment of the compressed walk contains a marked visit.
+
+Additionally mark the compressed vertices incident to any of the $s$ single edges and any vertices with endpoints merged in $\sigma$. Mark the compressed neighbours of matched endpoints, so that the factors used for the bilinear savings all lie between marks. This leaves $O(j)$ marked visits, where now
+\[
+ j=1+d+s+e.
+\]
+All choices of the extra marks cost $(2L)^{O(j)}$. Marked components involve $O(j)$ slots. Record their full endpoint partitions and orientation data at cost $(2L)^{O(j)}$. In particular, large components require no structural assumptions.
+
+Every remaining unmarked vertex is a pair (a two-edge component) with two distinct compressed neighbours. Each neighbour connection is traversed twice, once at each visit, by straight passage. Each such double edge must still be double at the level of $\pi$ when the neighbour is a small component, or it would have been charged to $s$. Also mark every compressed neighbour of a large component; this costs $O(d)$ further visits and leaves straight passages. Consequently the endpoints facing one neighbour must agree in the two visits, and the same holds on the other side. A split pair of loops on $\pi$ is impossible here. The only choice is one original vertex (\emph{diagonal} pairing), or two original vertices (\emph{off-diagonal} pairing) with orientation forced by the two passages. This binary choice is left free and is paid for by the tensor estimate of Section~\ref{sec:words}; it is not counted in $(2L)^{O(j)}$. All nontrivial input merges are confined to the marked components, so $a=O(j)$.
+
+This also completes the proof of~\eqref{eq:G}. On chains between marks, cut at every unmarked off-diagonal pair. The two faces of such a pair have separate free transition labels. Consecutive double edges run through unmarked diagonal pairs whose two faces use one common free label. Each double edge gives an absolute kernel with row and column sums at most one by the Cauchy--Schwarz inequality and maximum entry $K^2/n$, in either orientation. Summing the interiors of a path of $p$ double edges with two fixed endpoints costs $K^2/n$, instead of the naive power $n^{(p-1)-p}=n^{-1}$. With one free endpoint it costs at most one, and with two free endpoints at most $n$, precisely the naive powers. Only $O(j)$ paths can have both endpoints fixed, as cuts create free ends. Any remaining edges between marks cost their entry bounds, except for the matching savings above. Thus every power of $n$ is accounted for, and no factor $K$ is charged per unmarked off-diagonal pair.
+
+\subsection{Accounting}
+
+\begin{proposition*}\label{prop:graph}
+Fix $d,s,e\ge0$ and a compressed description: the compressed graph, all marks, the marked data and the transition merges, excluding the free binary choices at unmarked pairs. The number of such descriptions is at most $(C_BKL)^{O(j)}$, with $j=1+d+s+e$. For each binary decoration of the remaining pairs there is at most one reconstructed triple $(\pi,\rho,\sigma)$; choices that fail sign or graph tests are omitted. For each description, the product of the M\"obius factors, the permutation denominator, the transition sum and the input sum, with the normalized clean pair factors left out, is bounded in absolute value by
+\[
+ (C_BKL)^{O(j)}\,n^{-d/2-e-(s-8e)_+/64}\le(C_BKL)^{O(j)}\,n^{-(d+s+e)/128}.
+\]
+\end{proposition*}
+
+\begin{proof}
+For large $n$ we have $(n)_v^{-1}\le2n^{-v}$, since $v\le2L$. Extract $n^c$ from the input side by Lemma~\ref{lem:euler}; marked pair factors may also be bounded by a constant per pair. Together with~\eqref{eq:G} the power of $n$ is $n^{-v}\cdot n^{c}\cdot n^{v-e-r/2}\cdot n^{-(s-8e)_+/64}=n^{-d/2-e-(s-8e)_+/64}$, since $d=r-2c$. For the second inequality, if $s\le16e$ then $e\ge(s+e)/17$, and if $s>16e$ then $(s-8e)/64\ge s/128$; in both cases the exponent is at least $(d+s+e)/128$. % WRITING-FLAG 6
+The count of descriptions fits the same prefactor by the counts above. This formulation does not assert that $s$ or the mark locations are unchanged if a decoration is changed arbitrarily.
+\end{proof}
+
+\section{A norm bound for alternating sums}\label{sec:words}
+
+We use the notation of Section~\ref{sec:graph}. A \emph{color} is one of $*,0,1,\ldots,b$, with respective conjugators $W,\ UW,\ D_1UW,\ldots,D_bUW$. Call $*$ the \emph{first color} and the others \emph{second colors}. For each color take a finite alphabet of centered self-adjoint $n\times n$ matrices, orthonormal in the normalized Hilbert--Schmidt inner product. In Sections~\ref{sec:words-bdry}--\ref{sec:words-concl} we assume that the span of each alphabet together with the identity is a unital algebra, and that operator norms, alphabet sizes and the number of colors are bounded by $B$. This intermediate case suffices for the finite functional calculus of one self-adjoint matrix per color; Proposition~\ref{prop:noclosure} removes the closure condition. Conjugate each letter by the conjugator of its color.
+
+\begin{proposition*}\label{prop:H}
+For fixed $l\ge1$, let $Z$ be any linear combination of reduced products of $l$ conjugated letters (successive colors distinct), with coefficient tensor over all colored words of Hilbert norm one. The deterministic data may vary with $n$. Then
+\begin{equation}\label{eq:H}
+ \PP\bigl\{\|Z\|>C_B(1+l)^{C_B}\bigr\}\le 2n\,2^{-h},\qquad h=2\lceil\log^2n\rceil, \tag{H$'$}
+\end{equation}
+for all sufficiently large $n$ depending on $l$ and on the flatness envelope $K_n$, where $C_B$ depends only on $B$. The estimate is for each preselected tensor.
+\end{proposition*}
+
+The proof occupies Sections~\ref{sec:words-bdry}--\ref{sec:words-concl}.
+
+\subsection{Boundary reductions}\label{sec:words-bdry}
+Expand the unnormalized trace of $(Z^*Z)^{h/2}$ as a cyclic list of $h$ original blocks, each of $l$ letters and each carrying a unit coefficient tensor, taking conjugates and reversals for the factors $Z^*$. For each fixed choice of color strings, use marginal multiplication at adjacent letters of equal color: for letters $f_i,f_j$ of one color,
+\[
+ f_if_j=\delta_{ij}I+\sum_km_{ijk}f_k,\qquad m_{ijk}=\tau_n(f_kf_if_j),
+\]
+an identity that persists after conjugation. The \emph{scalar branch} pairs the two indices by the identity and deletes their slots. The \emph{centered branch} (a \emph{fusion}) replaces them by one new letter of the same color, with a structure coefficient bounded by $B^3$ in magnitude.
+
+There are at most $(C(1+l))^{O(h)}$ geometric histories, which record positions and operations without recording all the colors. Concatenate the reduced blocks from left to right. At one join, repeatedly take the scalar branch at the seam until a side ends, the colors differ, or a fusion occurs. A fusion leaves a linearly reduced word, since the adjacent colors differ from that of the fused letter. Thus it suffices to record, per new block, a number from $0$ to $l$ and the stop type. Finally do the same at the cyclic seam, allowing up to $hl$ deletions; the polynomial factor in $hl$ fits the bound. % WRITING-FLAG 7
+There are at most $h$ fusions. Each original block's untouched surviving slots (original letters still present and never fused) form an interval. The only scalar pairs between untouched original letters of the same block can occur in the last remaining block, when its two ends meet. These statements follow because only ends of the current untouched intervals are removed. A single remaining letter has trace zero. If the result is empty, its trace factor is $n$; in this case the bounds on deleted colors and index sums below apply with no graph and no surviving slots.
+
+\subsection{Alternating slots}\label{sec:words-slots}
+A nonempty cyclically reduced result of length at least two contains a letter of a second color. Each second-color letter supplies a slot $WCW^*$ with no endpoint signs, and its own conjugating $U$ and $U^*$ supply the adjacent transitions. Between consecutive second colors $i$ and $j$ the other slot is
+\[
+ D_iWAW^*D_j,
+\]
+where $A$ is the intervening first-color letter if present and $A=I$ otherwise. There is at most one such letter, and if $A=I$ then $i\ne j$. This verifies the centering requirement of Section~\ref{sec:graph}. The slots are now cyclically alternating second slots and gap slots, with a total of at most $L=2hl$, and the transitions alternate between $U^*$ and $U$. Take the start just before the first second-color slot in a fixed linearization, recording an offset if necessary. If there is only one second-color letter, the unique gap contains a first-color letter.
+
+We specify the geometric layout before using the graph estimate. In each untouched interval, record the number of second-color letters and whether a first-color letter occurs at the beginning or at the end. An interval with no second-color letter has size at most one. For surviving fused letters record their colors. This costs $(C_B(1+l))^{O(h)}$ and identifies the ordered slots of the expanded trace, including which original block supplies each second slot and which gaps are internal, between consecutive second slots of a single untouched interval. For each internal gap we still leave open whether it contains an original first-color letter or the inserted identity. All boundary gaps are determined in occupancy, and there are $O(h)$ of them.
+
+\subsection{Cost at fixed colors and fixed diagonal or off-diagonal choices}\label{sec:words-fixed}
+Fix actual color strings, a history and layout, and a term of the graph expansion of Section~\ref{sec:graph}. A \emph{clean pair} is an unmarked two-slot input component in that expansion. Its two slot matrices are paired by normalized Hilbert--Schmidt contraction, possibly with a transpose in the bilinear pairing, and either both are projected onto the diagonal or both onto the off-diagonal. This uses the original identity matrix as a slot when required. Nonloop input edges always had their diagonal removed before partition inversion.
+
+Ignore for a moment the scalar factors bounded in Proposition~\ref{prop:graph}. Fix explicitly all basis indices at fusions, all surviving letters in marked input components, all boundary gaps and any pair partners of these exceptional positions. This costs at most $C_B^{O(h+j)}$ including structure coefficients, where $j=1+d+s+e$ is as in Section~\ref{sec:graph}. Include in this treatment any clean pair involving a surviving fused letter. For scalar pairs within an original block, and for clean pairs with both slots internal to one original block, fix the indices too. The former concern at most one block. In the latter case the path between the two slots inside the block's untouched interval gives a nonempty closed segment of the compressed walk. The segment runs only through that interval's second slots and internal gaps, even when the two paired slots are adjacent. The disjoint intervals of different original blocks thus require different marked visits. Consequently at most $O(j)$ original blocks are involved, and the cost is $C_B^{O(lj)}$. For these pairings it is safe to use the trivial bounds on their individual factors. The remaining pairs run between distinct original blocks.
+
+In a remaining clean pair of two gap slots, the two occupancy flags must agree or the factor vanishes. Indeed the off-diagonal part of $I$ vanishes, and the diagonal part of $I$ paired with a centered letter gives its normalized trace, which is zero. A pair of an internal gap with a second slot also requires the gap to be occupied, by the same argument. Thus on surviving terms we know which remaining pairs carry two actual letter indices and which are identity--identity pairs. At an identity--identity pair the diagonal choice is forced.
+
+For a block $t$ let $c_t$ be its original unit tensor restricted to its chosen full color string. At each remaining clean leg occupied by an actual letter, apply the map from its basis coefficients to its matrix in normalized Hilbert--Schmidt space, followed by the specified diagonal or off-diagonal projection. Write $w_t$ for the Hilbert norm of the resulting tensor, with the other legs unchanged. Fixing exceptional indices costs at most this norm on each slice, since those indices are on other legs. Scalar deletion legs are left in the orthonormal coefficient space.
+
+The absolute value of the sum over the remaining basis indices is bounded by $\prod_tw_t$. To see this, use the projected matrix legs and pair them according to the clean contractions; scalar deletion legs pair by the identity. This loopless tensor network is bounded by the product of Hilbert norms by Lemma~\ref{lem:network}. This argument is at \emph{fixed} colors. Restrictions from which history the colors produce are independent of the letter indices.
+
+\subsection{Paying for colors and binary choices without an exponential loss in length}\label{sec:words-colors}
+Fix the history, the layout and the compressed description of Proposition~\ref{prop:graph}, before the binary choices at unmarked components. The exceptional surviving positions are addressed by expanded slots, including virtual gaps, and this data determines their slot addresses. Their coordinates in an original coefficient tensor may change with the earlier occupancy flags, so the slicing in Section~\ref{sec:words-fixed} is done only after the full color strings are fixed. The following additional data cost $C_B^{O(h+lj)}$.
+\begin{itemize}
+\item Record the colors of exceptional original letters, the colors involved in fusions, and any needed partners. Record the first second color of every surviving untouched interval that has one. This last record fixes a color only; it need not make the corresponding basis index exceptional.
+\item Record the occupancy flag and the tag of each exceptional internal gap and the binary choices at exceptional clean pairs. For an internal gap the tag is $\delta_i+\delta_j$, where $i,j$ are the two bounding second colors. There is no need to record the two colors individually for a gap whose tag is known. When an exceptional basis index requires a color at a neighbouring second slot one may record it as well. These records do not require enumerating any additional basis indices.
+\end{itemize}
+The following edge variables remain between distinct original blocks.
+\begin{enumerate}
+\item At a remaining scalar deletion pair, record a single common color, since the colors must match.
+\item At each remaining clean pair, record a single common binary decoration (diagonal or off-diagonal) and a common tag. For a second slot the tag is zero. At a gap--gap pair record in addition the shared occupancy flag. For a gap--second pair the occupancy is forced to be one. For a pair of second slots there is no flag.
+\end{enumerate}
+In each block the incident records and the fixed data determine its full color string. The deleted letters are accounted for. In its untouched interval, given the first second color, the next one is determined successively by each internal tag, since the $\delta_i$ are distinct and addition is in $\F_2^b$. The flags insert the first-color letters. Invalid records are discarded. Conversely, for a given full color string and given binary choices at the remaining actual legs in that block, the incident edge records are uniquely determined. In particular a virtual identity has no spare binary choice. No factor equal to the number of possible color strings has been paid.
+
+View each $w_t$ as a nonnegative function of its incident edge variables, equal to zero on locally invalid data. Then
+\[
+ \sum_{\text{incident records}}w_t^2\le1.
+\]
+Indeed, for a fixed color string the sum over diagonal and off-diagonal choices on its remaining actual legs is bounded by the squared norm of the corresponding slice of $c_t$, since each alphabet embedding is isometric and the two projections are complementary. The set of actual legs may vary with the color string, but for each string it is fixed. Sum over strings by orthogonality of coefficient coordinates. Each shared record enters two different blocks. Hence the sum of $\prod_tw_t$ over the records is at most one, by Lemma~\ref{lem:network} applied to nonnegative arrays with identity pairings. Global compatibility restrictions can be dropped at this step since all terms are nonnegative. All identities of colors or tags used as shared records are necessary conditions. Additional endpoint character tests, including any that depend on the orientation, can only discard records.
+
+\subsection{Conclusion}\label{sec:words-concl}
+Combine~\eqref{eq:G}, Proposition~\ref{prop:graph} and the preceding costs. For a sufficiently large absolute constant $C$, the nonempty histories contribute in total at most
+\[
+ \bigl[C_B(1+l)^{C_B}\bigr]^h\sum_{d,s,e\ge0}\bigl[(C_BKL)^CC_B^{Cl}\bigr]^{1+d+s+e}n^{-(d+s+e)/128}
+\]
+to $\E\Tr((Z^*Z)^{h/2})$. For fixed $l$ the bracket inside the sum is $n^{o(1)}$, so the sum is $n^{o(1)}$ by geometric summation. Empty histories contribute at most $n[C_B(1+l)^{C_B}]^hC_B^{O(l)}$; there only the scalar pair graph, the fusion records and at most one block of internal deletions are needed. Trace positivity and the Markov inequality at twice an enlarged bracket give~\eqref{eq:H}. All constants in the bracket are independent of $l$. \qed
+
+\subsection{No algebra closure}
+
+\begin{proposition*}\label{prop:noclosure}
+Estimate~\eqref{eq:H} holds for any fixed finite collection of centered self-adjoint orthonormal letters per color, without closure under multiplication, with constants depending only on the bounds for the original alphabets.
+\end{proposition*}
+
+\begin{proof}
+In the seam reduction at same-color matrices $F,G$ use the two terms
+\[
+ FG=\tau_n(FG)I+\bigl[FG-\tau_n(FG)I\bigr].
+\]
+Treat the centered expression as one new formal letter, possibly not self-adjoint. It stays in that color under conjugation. Whenever two original untouched letters cancel to a scalar, the contraction remains the identity on their basis indices. Fix and sum explicitly all original indices involved in any fusion, and any partners of fused letters in scalar deletions. Each fusion consumes at most two original letters, and all scalar deletions involving fused letters consume at most one additional original letter per fusion. These are exactly the same boundary costs as before. Each centered multiplication increases the product of the two input norm bounds by at most a factor two, and a terminal scalar costs at most the corresponding product. Over disjoint fusion trees the product of all such costs, including the norms of surviving fused matrices, is $C_B^{O(h)}$, since at most $h$ fusions occur. In the graph estimate, count each surviving fused letter's norm bound only once, by first rescaling that input to norm at most one and pulling out the factor. The graph estimate uses no self-adjointness. Zero terms can be dropped. Thus the constants in~\eqref{eq:H} still depend only on the original alphabet bounds.
+\end{proof}
+
+\section{Approximate inverses from finite alphabets}\label{sec:transfer}
+
+The usual power trick with a fixed finite-dimensional marginal algebra does not apply directly to several noncommuting inputs: as the power grows, the number of letters needed within one marginal can grow without bound. We use instead a fixed alphabet for an approximate inverse at each spectral parameter.
+
+\subsection{Finite slot spaces for the inverse}
+Let $(\A,\tau)$ be the reduced free product of finitely many unital tracial $C^*$-algebras $(\A_i,\tau_i)$ with faithful traces, as in Section~\ref{sec:prelim}. Let $T\in\A$ be a finite linear combination of products of at most $d\ge1$ marginal elements, possibly including scalars, and put
+\[
+ G(t)=(1-t^dT)^{-1},\qquad |t|^d\|T\|<1.
+\]
+
+\begin{proposition*}\label{prop:slots}
+For each fixed $t$ in this disk and each color $i$ there is a finite-dimensional subspace $E_i(t)\subset\A_i\cap H_i$ such that every reduced coefficient tensor of $G(t)$ uses only $E_i(t)$ at every occurrence of color $i$, uniformly over all string lengths: orthogonal projection onto the orthogonal complement of $E_i(t)$ in any one slot of color $i$ kills the component of $G(t)$ in each summand $H_{i_1}\otimes\cdots\otimes H_{i_l}$ of $L^2(\A,\tau)$. The subspaces may depend on $T$ and $t$.
+\end{proposition*}
+
+\begin{proof}
+\emph{Linearization.} Realize $G(t)$ as the root entry of $(I-t\sum_iX_i)^{-1}$ with $X_i\in M_D(\A_i)$, for one fixed $D$. Use a root and, for each monomial of $T$, a private directed path of length $d$ from the root back to itself. Pad with identities and put the scalar coefficient on one edge. Assign each edge to the marginal of its factor, choosing any color for scalars. Use source as row and destination as column, and add entries on parallel edges. Paths returning to the root concatenate whole monomials, which proves the formula by the Neumann series. This includes $d=1$.
+
+\emph{Near zero.} For small $t$ write
+\[
+ I-t\sum_iX_i=Z\Bigl(I-\sum_ib_i(I+b_i)^{-1}\Bigr),
+\]
+where $Z\in M_D(\C)$ is near the identity and $b_i\in M_D(\A_i)$ have entrywise mean zero and are near zero. Indeed, work in the Banach direct sum of the scalar matrices and the centered marginal matrices, separating each marginal expression on the right into its scalar and centered parts. At $(I,0,\ldots,0)$ the derivative is $(\dot Z,(-\dot b_i)_i)$, an isomorphism, and the complex inverse function theorem applies. In a small ball the inverse of the parenthesis equals
+\[
+ S=I+\sum_{l\ge1}\ \sum_{i_1\ne i_2\ne\cdots\ne i_l}b_{i_1}\cdots b_{i_l},
+\]
+where only adjacent inequalities are imposed, and the series converges absolutely. If $S_i$ denotes the sum of the terms of $S$ starting with $i$, then $S_i=b_i(S-S_i)$, which proves the formula. Multiply on the right by $Z^{-1}$. Every entry of every product is a sum of reduced words. Thus the $D^2$ entries of $b_i$ suffice to span the required space for color $i$.
+
+\emph{On the disk.} For each fixed color $i$ take all contexts $y,x$ that are reduced centered marginal words on the left and right, possibly empty, with the last color of $y$ and the first color of $x$ different from $i$ when present. Take the slices
+\[
+ s_{y,x}(t)=E_i^\circ\bigl(y^*G(t)x^*\bigr),
+\]
+where $E_i^\circ$ is the marginal conditional expectation with its scalar part removed. It takes values in the centered subspace of the marginal algebra, by continuity from algebraic words. Equivalently, compress left multiplication to $L^2(\A_i)$ and remove the scalar. For any centered $c\in\A_i$ the trace pairing with $c$ gives $\tau((ycx)^*G(t))$, by traciality. These are precisely the one-slot slices of the coefficient tensors at simple tensor test vectors, whose span is dense in the other slots. Near zero every slice lies in the span of the entries of $b_i$. % WRITING-FLAG 8
+
+All slices are analytic as marginal-valued functions on the disk. Every determinant of evaluations of $D^2+1$ slices against $D^2+1$ fixed bounded linear functionals vanishes near zero, hence throughout the disk by the identity theorem. Thus at each $t$ the common span $E_i(t)$ of the slices has dimension at most $D^2$, since finite-dimensional subspaces are separated by linear functionals. Orthogonal projection onto its complement in any one slot kills the coefficient tensor, by density of the context tests.
+\end{proof}
+
+One can enlarge the spaces $E_i(t)$ by adjoints and take an orthonormal self-adjoint basis by ordinary real Gram--Schmidt.
+
+\subsection{Excluding excess spectrum}
+Now let the marginals $(\A_i,\tau_i)$ be the $C^*$-algebras generated by the limiting tuples $t_i$ of Theorem~\ref{thm:main}, and for a star polynomial $P$ write $P_n$ for its evaluation at the conjugated tuples $(V_{i,n}T_{i,n}V_{i,n}^*)_i$.
+
+\begin{proposition*}\label{prop:upper}
+For each fixed star polynomial $P$, almost surely $\limsup_n\|P_n\|\le\|P\|$, where $\|P\|$ is the norm of $P$ evaluated at $(t_i)_i$ in $\A$. The same holds for fixed matrix coefficients.
+\end{proposition*}
+
+\begin{proof}
+Fix $T=P^*P$ and choose any real $\lambda>\|T\|$. Take $t=\lambda^{-1/d}$, where $d$ bounds the degree of the monomials of $T$. Let $G_{\le l}$ be the truncation of $G(t)$ to reduced words of length at most $l$; by Proposition~\ref{prop:slots} it is an algebraic element written in one finite alphabet. Put $q=\|T\|/\lambda<1$. The Neumann polynomial up to power $\lfloor l/d\rfloor$ has reduced length at most $l$, so
+\[
+ \|G(t)-G_{\le l}\|_2\le\frac{q^{\lfloor l/d\rfloor+1}}{1-q}.
+\]
+Consequently each residual $(1-T/\lambda)G_{\le l}-1$ and $G_{\le l}(1-T/\lambda)-1$ has the same bound times $1+q$ in tracial $L^2$. Both have reduced length at most $l+d$ and use one fixed finite alphabet independent of $l$. To see this, expand $T$ once in reduced words. At a junction with a reduced term of $G_{\le l}$, successive scalar cancellations can be followed by at most one centered multiplication, which ends the reduction. Include the centered products of the finitely many letter pairs in both orders and take the self-adjoint span as above. % WRITING-FLAG 9
+The scalar case $T=0$ is immediate by the same reasoning.
+
+To transfer this to matrices, use the sequence quotient $\mathcal Q$ of Section~\ref{sec:prelim}. For each color, strong convergence of its original tuple with faithful limiting trace supplies a trace-preserving (in the sense of ordinary limits of normalized traces) isometric unital star homomorphism of its marginal algebra $\A_i$ into $\mathcal Q$, after random conjugation. This follows first on polynomials and then by completion. The maps extend algebraically to the unital algebraic free product. No continuity for the reduced free product norm is assumed. The norm of a sequence class is its limsup norm, and finite sums of reduced words have unique coefficients in the trace Hilbert space by faithfulness of the marginal traces.
+
+For any fixed finite centered self-adjoint orthonormal marginal alphabet, take bounded deterministic matrix representatives before conjugation. They can be chosen self-adjoint by taking real parts, centered by subtracting normalized traces, and exactly orthonormal for large $n$ by multiplying by the inverse square root of their real Gram matrix, which tends to the identity. All adjustments vanish in operator norm. Apply~\eqref{eq:H}, in the form of Proposition~\ref{prop:noclosure}, at each positive length to the normalized coefficient tensors of each residual, and use the Borel--Cantelli lemma. In $\mathcal Q$ the norm of the image of the residual is therefore bounded, almost surely, by
+\[
+ C(1+l+d)^C\sqrt{1+l+d}\,(1+q)\frac{q^{\lfloor l/d\rfloor+1}}{1-q}.
+\]
+Here we used the Cauchy--Schwarz inequality over lengths and the orthogonality of reduced tensors. For large $l$ both images have norm below one. Thus the image of $1-T/\lambda$ has a left and a right inverse in $\mathcal Q$, hence is invertible there.
+
+There is a quantifier issue if this is done separately for uncountably many $\lambda$. For each $\lambda$ choose one sufficiently large $l$ giving residual bounds below $1/4$ almost surely. The quotient norms of the image of $T$ and of this fixed $G_{\le l}$ are bounded deterministically by sums of products of marginal norms. Thus the same approximate inverse gives both residuals below one on a deterministic open interval about $\lambda$, by the triangle inequality. Take a countable subcover of $(\|T\|,\infty)$. This excludes all excess spectrum of the positive image of $T$ at once, giving $\limsup_n\|P_n\|\le\|P\|$.
+
+For fixed matrix coefficients apply the same proof in a matrix algebra over the free product. Use one path construction with a root for each matrix index and private paths per monomial entry from its source to its destination, and take the root submatrix of the inverse. Apply the slice argument to all entries together. Use the normalized matrix trace tensored with $\tau$, and bound the norm of each residual matrix by its fixed size times the largest entry norm. Entrywise $L^2$ norms lose at most the square root of this size. The amplification of the sequence quotient at fixed size is the quotient of the amplified sequences. All losses are fixed, and the residual still tends to zero.
+\end{proof}
+
+\section{Proof of Theorem~1}\label{sec:proof}
+
+First replace all input coordinates by their real and imaginary self-adjoint parts; star polynomials in the original tuples are polynomials in these parts, and strong convergence of each tuple is unaffected. Call one conjugator together with its input tuple a color, as in Section~\ref{sec:words}. All operator bounds below are uniform in $n$ for fixed polynomials in the input matrices.
+
+\subsection{Expected traces of alternating products}
+
+\begin{lemma}\label{lem:exptrace}
+Let $F_1,\ldots,F_m$ be fixed marginal polynomial evaluations, each a polynomial in the input tuple of a single color, centered using their actual normalized traces at size $n$. For every fixed list of colors of length $m\ge1$ in which successive colors differ, the expected normalized trace of the product of the conjugates $V_{i_k,n}F_kV_{i_k,n}^*$ tends to zero.
+\end{lemma}
+
+\begin{proof}
+The norms of the $F_k$ are bounded. Consider first a cyclically alternating list of length at least two. Use Section~\ref{sec:words-slots} to rewrite the product of conjugates as alternating slots and transitions. The expected unnormalized trace is $O_m(n^{o(1)})$ by Proposition~\ref{prop:graph}. Indeed, at this fixed length there are boundedly many partitions and decorations, the input pair factors are bounded, and the exponent of $n$ in Proposition~\ref{prop:graph} is nonpositive. Hence the expected normalized trace is $O(n^{-1+o(1)})$.
+
+A centered singleton has trace zero. A linearly alternating list whose first and last colors match reduces by cyclicity: split the product of the first and last factors into its scalar and centered terms. The centered term gives a cyclically alternating list, and the scalar term leaves a shorter nonempty alternating list. Induction gives vanishing of the expected normalized trace. This argument also works for uniformly bounded deterministic centered matrices varying with $n$.
+\end{proof}
+
+\subsection{Concentration}
+
+\begin{lemma}\label{lem:conc}
+For each fixed monomial $M$ in the conjugated input matrices and each $\eps>0$, the probabilities $\PP\{|\tau_n(M)-\E\tau_n(M)|>\eps\}$ are summable in $n$.
+\end{lemma}
+
+\begin{proof}
+Changing one sign, or transposing two permutation values, changes each conjugator by a matrix of bounded rank and bounded norm. Telescoping along the fixed monomial therefore changes its normalized trace by $O(1/n)$. Expose the independent signs and then the permutation images in sequence. Two choices for an image can be coupled by transposing the two values in the remaining completion including that image. % WRITING-FLAG 10
+The Doob martingale thus has $O(n)$ increments, each bounded by $O(1/n)$. The Azuma inequality applied to real and imaginary parts gives tails $\exp(-c\eps^2n)$, which are summable for each fixed $\eps>0$.
+\end{proof}
+
+\subsection{Trace convergence}
+% WRITING-FLAG 14
+By Lemmas~\ref{lem:exptrace} and~\ref{lem:conc} and the Borel--Cantelli lemma, almost surely the normalized trace of every fixed alternating product of conjugated centered marginal polynomial evaluations tends to zero; there are countably many such products once the polynomials are restricted to rational coefficients. Expanding a fixed monomial in the conjugated inputs into maximal runs of one color, writing each run $F$ as $\tau_n(F)I+(F-\tau_n(F)I)$, and applying this vanishing recursively, expresses the normalized trace at size $n$ as the free product recursion applied to the marginal traces at size $n$, up to an error tending to zero almost surely. Centering and marginal moment convergence now give joint trace convergence to the free product trace $\tau$. The same applies with fixed matrix coefficients, entrywise.
+
+\subsection{Norm convergence}
+For each fixed star polynomial $P$, Proposition~\ref{prop:upper} gives the almost sure upper bound $\limsup_n\|P_n\|\le\|P\|$. For the reverse bound, use normalized traces of $(P^*P)^k$:
+\[
+ \|P_n\|\ge\tau_n\bigl((P_n^*P_n)^k\bigr)^{1/2k}\longrightarrow\tau\bigl((P^*P)^k\bigr)^{1/2k},
+\]
+taking first the limit in $n$ and then the limit of the $2k$th roots as $k\to\infty$, which is $\|P\|$ because the free product trace is faithful. The same reasoning applies to fixed amplifications, using the normalized matrix trace tensored with $\tau$, which is faithful on $M_D(\A)$, and Proposition~\ref{prop:upper} for matrix coefficients.
+
+Intersect the almost sure events over all matrix dimensions $D$ and over the countably many polynomials whose coefficients have rational real and imaginary parts. Uniform boundedness of the generators and continuity of polynomials extend the conclusions to every fixed polynomial on that single event. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\subsection{Proof of Corollary~2}
+% WRITING-FLAG 11
+Empirical convergence of the spectral distribution of $A_n$ to $\mu_A$ puts eigenvalues of $A_n$ in every fixed neighbourhood of each point of the support of $\mu_A$, eventually. Together with the hypothesis that no eigenvalue lies farther than $o(1)$ from that support, this gives $\|p(A_n)\|\to\sup_{\operatorname{supp}\mu_A}|p|$ for every scalar polynomial $p$, by continuity. Hence $A_n$, and likewise $B_n$, converges strongly to a self-adjoint element with faithful trace on $C(\operatorname{supp}\mu_A)$, respectively $C(\operatorname{supp}\mu_B)$. Apply Theorem~\ref{thm:main} with the tuple $(A_n)$ for the color $*$ and the tuple $(B_n)$ for the color $0$, and no other colors. The outputs $W_nA_nW_n^*$ and $U_nW_nB_nW_n^*U_n^*$ converge strongly to a free pair. Conjugating both together by $W_n^*$ preserves traces and norms of all polynomials and gives the pair $A_n$, $V_nB_nV_n^*$ with $V_n=W_n^*U_nW_n$.
+
+For the eigenvalue statement, fix $\eps>0$ and a compact interval $J$ containing the spectra of all $A_n+V_nB_nV_n^*$ and of $a+b$. Take a continuous function $f$ on $J$ vanishing on the support of $\mu_A\boxplus\mu_B$ and equal to one outside its $\eps$-neighbourhood, and a polynomial $p$ with $|p-f|\le1/4$ on $J$. Then $\|p(a+b)\|\le1/4$, so almost surely eventually $\|p(A_n+V_nB_nV_n^*)\|\le1/2$ and $\|f(A_n+V_nB_nV_n^*)\|\le3/4<1$. Hence no eigenvalue of $A_n+V_nB_nV_n^*$ lies outside the $\eps$-neighbourhood. \qed
+
+\section{The diagonal model}\label{sec:diag}
+
+\begin{proof}[Proof of Corollary~\ref{cor:diag}]
+% WRITING-FLAG 12
+\emph{Permutation version.} Write $W_n=P_{\sigma}S$ with $P_\sigma$ the permutation matrix of a uniform permutation $\sigma$ and $S$ an independent diagonal sign matrix. For real lists $x,y$ of length $n$,
+\[
+ W_n\diag(x)W_n^*=\diag(x\circ\sigma^{-1}),\qquad U_nW_n\diag(y)W_n^*U_n^*=U_n\diag(y\circ\sigma^{-1})U_n^*,
+\]
+since the signs disappear on diagonal inputs. Thus the conjugated pair is exactly the diagonal model with the two lists subjected to one common uniform permutation. By the argument in the proof of Corollary~\ref{cor:two}, each of the tuples $(\diag(x^{(n)}))$ and $(\diag(y^{(n)}))$ converges strongly, with faithful limiting traces given by the limiting laws on their supports. Apply Theorem~\ref{thm:main} with these tuples for the colors $*$ and $0$. Since Theorem~\ref{thm:main} requires no joint convergence across distinct tuples, no convergence of the joint empirical measures is needed. The limit is a free pair with the two marginal laws.
+
+\emph{Independent pairs.} The pairs have marginal strong limits almost surely: almost surely every $X_i$ lies in the support of the law of $X$, and the empirical measures of $(X_1,\ldots,X_n)$ converge weakly to that law; likewise for $Y$. A common uniform random permutation, independent of the pairs, preserves the joint distribution of independent copies of a pair. Hence for each $n$ the pair $(A_n,B_n)$ has the same law as $(W_n\diag(X)W_n^*,\ U_nW_n\diag(Y)W_n^*U_n^*)$, and the permutation version applies conditionally on the pairs.
+
+To allow any coupling across sizes, first take independent rows across sizes, that is, a fresh sample of $n$ pairs for each $n$, independent over $n$; such rows still have marginal strong limits almost surely. For each polynomial $P$ and tolerance $\eps>0$ let $E_n$ be the event that the normalized trace or the norm of $P(A_n,B_n)$ differs from its limit by more than $\eps$. Its probability depends only on the law at size $n$. With independent rows the events $E_n$ are independent, and convergence forces $\sum_n\PP(E_n)<\infty$ by the second Borel--Cantelli lemma. The first Borel--Cantelli lemma transfers this to any coupling. Intersect over countably many polynomials with rational coefficients, tolerances $1/k$ and matrix sizes, and extend by continuity.
+\end{proof}
+
+
+\section{The signs are necessary}\label{sec:signs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:signs}]
+% WRITING-FLAG 13
+Let $m=\lfloor n/4\rfloor\ge1$ and let $\mathbf 1=n^{-1/2}(1,\ldots,1)$ be the normalized constant vector. A permutation matrix fixes $\mathbf 1$, so the range of $W_nB_nW_n^*$ contains $\mathbf 1$. The normalized discrete Fourier matrix $(U_n)_{jk}=n^{-1/2}\omega^{jk}$, with $\omega=e^{2\pi\mathrm i/n}$ and indices $0\le j,k<n$, maps $\mathbf 1$ to the first coordinate vector $e_1$, since $(U_n\mathbf 1)_j=n^{-1}\sum_k\omega^{jk}$ equals $1$ for $j=0$ and $0$ otherwise. Hence the range of $Q_n=U_nW_nB_nW_n^*U_n^*$ contains $e_1$. The projection $P_n=W_nA_nW_n^*$ projects onto the coordinates $\sigma(\{1,\ldots,m\})$, so its range contains $e_1$ with probability $m/n\to1/4$. On that event $P_nQ_nP_ne_1=e_1$, so the compression $P_nQ_nP_n$ has norm one.
+
+The matrices $A_n$ and $B_n$ are projections of rank $m$, so they converge strongly to projections $p,q$ of trace $1/4$. If the signs were present, Theorem~\ref{thm:main} would give $\|P_nQ_nP_n\|\to\|pqp\|$ almost surely, with $p,q$ free. By the two-projection law~\cite[p.~3]{Ku}, the norm of $pqp$ for free projections of traces $\alpha,\beta$ with $\alpha+\beta\le1$ is $\alpha+\beta-2\alpha\beta+2\sqrt{\alpha\beta(1-\alpha)(1-\beta)}$, which equals $3/8+3/8=3/4$ for $\alpha=\beta=1/4$. Without the signs, the norm equals one with probability tending to $1/4$, so it does not converge to $3/4$ in probability.
+\end{proof}
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\setlength{\itemsep}{2pt}
+\begin{thebibliography}{99}
+\bibitem{AF} G.~W. Anderson and B.~Farrell, Asymptotically liberating sequences of random unitary matrices, \href{https://arxiv.org/abs/1302.5688}{arXiv:1302.5688v4} (2014).
+\bibitem{CM} B.~Collins and C.~Male, The strong asymptotic freeness of Haar and deterministic matrices, \emph{Ann. Sci. \'Ec. Norm. Sup\'er. (4)} \textbf{47} (2014), 147--163. \href{https://arxiv.org/abs/1105.4345}{arXiv:1105.4345}.
+\bibitem{Ji} K.~Jiang, Spectral edges of random restrictions of flat unitary matrices, preprint, GitHub repository LabmemJiang/farrell-fourier-minors, \href{https://github.com/LabmemJiang/farrell-fourier-minors/blob/617493b8375b821df531f6ca0f1efc6f31c418bc/main.tex#L58-L124}{commit 617493b, main.tex, Theorem~1.1}.
+\bibitem{JX} K.~Jiang and C.~Xu, Spectral edges of sampled projections and optimal frame performance, preprint, GitHub repository LabmemJiang/sampled-frame-edges, commit f3f64cd78e1f41d63525010066ccd766641910ac: \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex#L365-L520}{$\S$5}, \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex#L272-L332}{Theorem~4.1}, \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex#L691-L710}{$\S$7.2}.
+\bibitem{Ku} D.~Kunisky, Generic MANOVA limit theorems for products of projections, \href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543} (2023).
+\bibitem{MS} J.~A. Mingo and R.~Speicher, Sharp bounds for sums associated to graphs of matrices, \emph{J. Funct. Anal.} \textbf{262} (2012), 2272--2288. \href{https://arxiv.org/abs/0909.4277}{arXiv:0909.4277}.
+\bibitem{RX} \'E.~Ricard and Q.~Xu, Khintchine type inequalities for reduced free products and applications, \emph{J. Reine Angew. Math.} \textbf{599} (2006), 27--59. \href{https://arxiv.org/abs/math/0505302}{arXiv:math/0505302}.
+\bibitem{vH} R.~van Handel, The strong convergence phenomenon, \href{https://arxiv.org/abs/2507.00346}{arXiv:2507.00346} (2025).
+\bibitem{Vo} D.~Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} \textbf{104} (1991), 201--220.
+\bibitem{VB} J.~Vazquez-Becerra, Fluctuation moments induced by conjugation with asymptotically liberating random matrix ensembles, \href{https://arxiv.org/abs/2006.08902}{arXiv:2006.08902} (2020).
+\end{thebibliography}
+
+\end{document}

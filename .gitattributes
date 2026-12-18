@@ -1,0 +1,3 @@
+# Frozen review inputs and reviewers scripts are kept byte-identical.
+audit/inputs/** -whitespace
+audit/work/** -whitespace

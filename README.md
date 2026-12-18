@@ -1,0 +1,61 @@
+# Strong asymptotic freeness with less randomness
+
+Jeffery Kline
+
+**Status.** Local draft for version 1.0.0, 17 December 2026. It has no tag, archive or DOI. The proofs have not yet been reviewed outside the process that produced them; that review is under way. Admission is a release decision, not peer review. [Release plan](audit/RELEASE-PLAN.md)
+
+The eigenvalues of two Hermitian matrices do not determine the eigenvalues of their sum. The relative orientation of their eigenvectors matters. When that orientation is uniformly random, Voiculescu showed that free probability predicts the limiting eigenvalue distribution of the sum, and of every self-adjoint polynomial in the two matrices. Collins and Male showed that, under suitable assumptions on the inputs, no eigenvalue stays a positive distance from the predicted spectrum.
+
+Anderson and Farrell showed that the same limiting distributions arise with far less randomness. A fixed complex Hadamard matrix and a random signed permutation suffice, requiring about $n\log_2 n$ random bits. But convergence of distributions can miss even a persistent exceptional eigenvalue. They asked for a Hadamard analogue of Collins and Male's theorem.
+
+We prove such an analogue. For strongly convergent deterministic inputs, the resulting matrices converge almost surely to free families in normalized trace and in the operator norm of every fixed noncommutative polynomial. Each input may be a finite tuple of noncommuting matrices. Additional tuples require only additional random diagonal signs. The Hadamard matrix may be replaced by any unitary whose entries have absolute value at most $n^{-1/2+o(1)}$. Without the random signs, the conclusion fails for the discrete Fourier matrix.
+
+## What is new
+
+Before this paper, Voiculescu proved asymptotic freeness for deterministic matrices conjugated by independent Haar unitaries. Collins and Male upgraded it to strong convergence, which also controls operator norms. Anderson and Farrell proved asymptotic freeness in normalized trace for conjugation by a deterministic complex Hadamard matrix combined with a random signed permutation and random diagonal signs (their Corollary 3.2). They proved it as well for diagonal matrices of independent samples (their Corollary 3.7), and they asked for a Hadamard analogue of Collins and Male's theorem. For two random coordinate projections, Jiang and Jiang–Xu proved convergence of the extreme singular values of the compression, from which norm convergence of polynomials in the two projections can be deduced. The paper contributes the following.
+
+- **Strong asymptotic freeness for the Anderson–Farrell family (principal result, Theorem 1).**
+  - Setting: let $U_n$ be any deterministic unitary whose entries have absolute value at most $n^{-1/2+o(1)}$. Let $W_n$ be a uniform random signed permutation matrix and $D_{1,n},\dots,D_{b,n}$ independent random diagonal sign matrices.
+  - Assign to each conjugator $W_n$, $U_nW_n$ and $D_{i,n}U_nW_n$ a finite tuple of deterministic matrices that converges strongly to a limit with a faithful trace. Within a tuple the matrices need not commute, and the tuples need not converge jointly.
+  - Conclusion: almost surely the conjugated tuples converge strongly to free families, also for polynomials with fixed matrix coefficients.
+- **Sums without outliers (Corollary 2).** Let $A_n$ and $B_n$ be Hermitian, each with a compactly supported limiting spectral distribution and every eigenvalue within $o(1)$ of its support. Then $A_n$ and $V_nB_nV_n^*$, with $V_n=W_n^*U_nW_n$, converge strongly to a free pair. In particular, no eigenvalue of a self-adjoint polynomial in them, such as their sum, stays away from the limiting spectrum.
+- **The diagonal model (Corollary 3).** For $U_n$ as in Theorem 1 and independent copies of a bounded pair $(X,Y)$ of real random variables, which may be dependent and even equal, $\mathrm{diag}(X_i)$ and $U_n\mathrm{diag}(Y_i)U_n^*$ converge strongly to free variables. This is the strong form of Anderson and Farrell's Corollary 3.7. The same holds for deterministic lists under one common random permutation, provided no entry stays away from the limiting support.
+- **The signs are needed (Proposition 4).** Take $n\ge4$, the discrete Fourier matrix and a uniform permutation without signs. Let $A_n$ project onto the first $\lfloor n/4\rfloor$ coordinates and let $B_n$ be a projection of the same rank whose range contains the constant vector. Then the norm of the compression equals 1 with probability at least $\lfloor n/4\rfloor/n$, which tends to $1/4$, while the free limit is $3/4$.
+- **The conjugators are not free (Remark 5).** The conclusion concerns the conjugated matrices. The conjugators themselves are not free: for $i\ge1$ they satisfy $(V_iV_0^*)^2=I$.
+- **Two reusable tools.**
+  - A norm bound for word sums (Proposition 5.1): the operator norm of a combination of reduced words of length $l$ in these matrices is at most a polynomial in $l$ times the Hilbert norm of the coefficients, for all large $n$ (depending on $l$). The constant depends only on bounds for the letters, and the bound fails only with summably small probability.
+  - Approximate inverses from finite alphabets (Section 6): for each spectral parameter outside the norm of a polynomial in free variables, one fixed finite set of marginal elements spans every letter of the inverse at all word lengths.
+
+The following are not new.
+- The trace (moment) form of Theorem 1 and Corollary 3 is due to Anderson and Farrell; see also Vazquez-Becerra.
+- The passage from a polynomial norm bound to norm convergence is the standard rapid decay argument, as in van Handel's survey.
+- The graph estimates follow the graph-sum bounds of Mingo and Speicher and the marked-chain method of Jiang and Xu.
+- For norm inequalities on reduced free products in the limit, see Ricard and Xu.
+- For independent two-point inputs, the norm conclusion of Corollary 3 can be deduced from the projection results of Jiang and of Jiang–Xu.
+- No priority is claimed for linearization or for the individual tools; the contributions are the combined signed-permutation count, the polynomial bound for sums of many colored words, and the inverse argument for arbitrary tuples.
+
+These statements are bounded by the sources we searched. The [prior-work record](audit/P1-SEARCH-LOG.md) lists the searches.
+
+## Earlier work
+
+Voiculescu proved that deterministic matrices conjugated by independent Haar unitaries are asymptotically free. Collins and Male proved strong asymptotic freeness of Haar unitaries adjoined to strongly convergent deterministic matrices; their method uses the Haar measure, and Anderson and Farrell noted that it has "no obvious analogue" for Hadamard matrices. Anderson and Farrell introduced asymptotically liberating sequences, including the Hadamard family of their Corollary 3.2 and the diagonal model of their Corollary 3.7, and posed the strong convergence question in their §8. Vazquez-Becerra studied fluctuation moments for such ensembles. Kunisky studied products of projections and the edges of their spectra; Jiang proved the extreme singular values of random restrictions of flat unitary matrices, and Jiang and Xu proved spectral edges of sampled projections with a graph-counting method that this paper adapts. Mingo and Speicher gave sharp bounds for sums associated with graphs of matrices. Ricard and Xu proved Khintchine-type inequalities for reduced free products. van Handel's survey of strong convergence describes the rapid decay argument used at the end of the proof. [Voiculescu (1991)](https://doi.org/10.1007/BF01245072) · [Collins and Male (2014)](https://arxiv.org/abs/1105.4345) · [Anderson and Farrell (2014)](https://arxiv.org/abs/1302.5688) · [Vazquez-Becerra (2020)](https://arxiv.org/abs/2006.08902) · [Kunisky (2023)](https://arxiv.org/abs/2301.09543) · [Jiang (2026)](https://github.com/LabmemJiang/farrell-fourier-minors/blob/617493b8375b821df531f6ca0f1efc6f31c418bc/main.tex#L58-L124) · [Jiang and Xu (2026)](https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex#L365-L520) · [Mingo and Speicher (2012)](https://arxiv.org/abs/0909.4277) · [Ricard and Xu (2006)](https://arxiv.org/abs/math/0505302) · [van Handel (2025)](https://arxiv.org/abs/2507.00346)
+
+## Paper and verification
+
+[Read the paper](paper/main.pdf) or [inspect the TeX source](paper/main.tex).
+- Section 1 states the results and credits earlier work, and Section 2 sets up reduced free products.
+- Sections 3 and 4 bound expected traces: the closed-walk estimate, then the signed-permutation graph estimate.
+- Section 5 proves the norm bound for word sums, and Section 6 builds approximate inverses.
+- Section 7 proves Theorem 1 and Corollary 2.
+- Section 8 treats the diagonal model, and Section 9 the counterexample without signs.
+
+| Claim | Status |
+|---|---|
+| Theorem 1 and Corollaries 2 and 3 | proved on paper; review outside the drafting process under way |
+| Proposition 4 and Remark 5 | proved on paper |
+
+No result depends on a numerical computation. The diagonal case also has a separate, shorter proof in the frozen notes ([`audit/inputs/diagonal/`](audit/inputs/diagonal/)).
+
+Jeffery Kline directed the work and used AI in deriving, checking and writing it. No independent human expert has examined the proofs.
+
+The paper and code are available under GPL-3.0-only. [License](LICENSE)

@@ -1,0 +1,9 @@
+.venv/
+build/
+__pycache__/
+*.aux
+*.log
+*.out
+# Third-party documents read during audits are kept locally only and never committed.
+audit/search/
+lean/.lake/
