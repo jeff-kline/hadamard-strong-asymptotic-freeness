@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.0 admitted 2026-12-18.** Tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-strong-asymptotic-freeness/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985), all versions [10.5281/zenodo.25382984](https://doi.org/10.5281/zenodo.25382984). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-18.** Tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-strong-asymptotic-freeness/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985), all versions [10.5281/zenodo.25382984](https://doi.org/10.5281/zenodo.25382984). The archive has been verified. The proofs passed process-separated AI reviews; admission is a release decision, not peer review, and independent expert review is pending. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md) · Also on [Hexagon](https://hexagonmath.org/abs/2612.03894).
 
 The eigenvalues of two Hermitian matrices do not determine the eigenvalues of their sum. The relative orientation of their eigenvectors matters. When that orientation is uniformly random, Voiculescu showed that free probability predicts the limiting eigenvalue distribution of the sum, and of every self-adjoint polynomial in the two matrices. Collins and Male showed that, under suitable assumptions on the inputs, no eigenvalue stays a positive distance from the predicted spectrum.
 
@@ -84,4 +84,6 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 Jeffery Kline, *Strong asymptotic freeness with less randomness*, version 1.0.0, [doi:10.5281/zenodo.25382985](https://doi.org/10.5281/zenodo.25382985). All versions: [doi:10.5281/zenodo.25382984](https://doi.org/10.5281/zenodo.25382984). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
-The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
+The paper is also deposited on Hexagon as [hexagon:2612.03894](https://hexagonmath.org/abs/2612.03894) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
+The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
