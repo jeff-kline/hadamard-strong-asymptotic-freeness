@@ -1,6 +1,6 @@
 # Release plan
 
-Paper (working title, not yet approved): *A Hadamard analogue of strong asymptotic freeness*. Provisional slug: `hadamard-strong-asymptotic-freeness`; it can change before the first push. Version 1.0.0. License GPL-3.0-only. The sequence follows the author's standard prose-first release prompt. Presentation model: `jeff-kline/gaussian-threshold-random-hadamard-rows` v1.0.0.
+Paper: *Strong asymptotic freeness with less randomness* (title approved 2026-12-17). Slug: `hadamard-strong-asymptotic-freeness` (private GitHub repository created 2026-12-17). Version 1.0.0. License GPL-3.0-only. The sequence follows the author's standard prose-first release prompt. Presentation model: `jeff-kline/gaussian-threshold-random-hadamard-rows` v1.0.0.
 
 ## Ownership
 
@@ -25,9 +25,9 @@ Neither set has had an independent proof audit. The notes' own review ledgers re
   - Kunisky's Conjecture 1.13 itself was already proved by Jiang (LabmemJiang/kunisky-projection-edges), so it is not reach.
   - The author decides whether to proceed on the result's standalone merits or to hold for a bounded reach check.
 
-## State: DRAFT
+## State: CANDIDATE (local), 2026-12-17
 
-1. Prose checkpoint: the author proposed the title *Strong asymptotic freeness with less randomness* and an abstract (2026-12-17). The coordinator proposed a revision with credit and scope fixes. Approval is PENDING. Earlier draft: `draft-prose-2026-12-17.md`. NOT YET APPROVED.
+1. Prose checkpoint: the author proposed the title *Strong asymptotic freeness with less randomness* and an abstract (2026-12-17). The coordinator proposed a revision with credit and scope fixes. The final four-paragraph abstract was APPROVED 2026-12-17 (see `approved-prose-2026-12-17.md`, last section); earlier versions are recorded there and in `draft-prose-2026-12-17.md`.
 2. Paper assembly, DONE 2026-12-17: paper/main.tex, 19 pages, builds cleanly with no Type 3 fonts. It has 14 WRITING-FLAGs, listed in reports/writing-log.md; these are the agenda for the end-to-end audit. The coordinator checked Proposition 4 (the sign counterexample): the free limit is 3/4 at alpha=beta=1/4 (c=3/8, D=3/16), and the constant vector maps to e_1. It was earlier planned that a writing lane would transcribe the frozen notes into `paper/main.tex`. The diagonal theorem appears as a corollary of the general theorem, and the separate diagonal proof stays in the record.
 3. Audits:
    - P1 search, with full texts (`P1-SEARCH-LOG.md`, `reports/priority.md`).
@@ -40,5 +40,9 @@ Neither set has had an independent proof audit. The notes' own review ledgers re
 ## Gates
 
 - P1: delegated full-text pass found NONE LOCATED (see P1-SEARCH-LOG.md). Pre-publication rescan pending.
-- A1: OPEN.
-- R1: OPEN.
+- A1: PASS. Codex proof audit VERIFIED; end-to-end audit fixes applied (`reports/fix-log.md`); delta check READY AFTER FIXES, fixes applied (`reports/delta-check.md`); claims-consistency fixes applied.
+- R1: candidate records written; tag, archive and DOI pending.
+
+## Lean
+
+Optional Tier A formalization on branch `lean` (not part of the paper candidate). It never blocks the release.

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the version DOI of the release you use."
+title: "Strong asymptotic freeness with less randomness"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jeff-kline/hadamard-strong-asymptotic-freeness"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - free probability
+  - strong convergence
+  - random matrices
+  - Hadamard matrices
+  - asymptotic freeness
+  - signed permutations
