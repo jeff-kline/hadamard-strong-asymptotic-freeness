@@ -71,8 +71,8 @@ theorem fix_count_aux (x : E → Fin n) :
       funext e
       exact h (x e) (not_not.2 (Finset.mem_image_of_mem x (Finset.mem_univ e)))
   have hc : Fintype.card {a : Fin n // a ∉ I} = n - numValues x := by
-    rw [Fintype.card_subtype_compl]
-    simp [numValues, I]
+    rw [Fintype.card_subtype_compl, Fintype.card_fin, Fintype.card_coe]
+    rfl
   rw [h1, ← Fintype.card_congr (Equiv.Perm.subtypeEquivSubtypePerm (fun a => a ∉ I)),
     Fintype.card_perm, hc]
 
@@ -156,7 +156,8 @@ theorem sign_sum_aux (c : S → Fin n → ℕ) :
     intro s
     have := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset Bool))
       (fun ℓ b => sgn b ^ c s ℓ)
-    simpa using this
+    rw [Fintype.piFinset_univ] at this
+    exact this
   have h2 := Finset.prod_univ_sum (fun _ : S => (Finset.univ : Finset (Fin n → Bool)))
     (fun s ε' => ∏ ℓ, sgn (ε' ℓ) ^ c s ℓ)
   simp only [Fintype.piFinset_univ] at h2
@@ -201,7 +202,7 @@ theorem sign_avg_of_not_even_aux (T : E → Finset S) (x : E → Fin n)
   have hz : ∏ s, ∏ ℓ : Fin n,
       (1 + (-1 : ℝ) ^ (Finset.univ.filter (fun e => x e = ℓ ∧ s ∈ T e)).card) = 0 := by
     refine Finset.prod_eq_zero (Finset.mem_univ s) (Finset.prod_eq_zero (Finset.mem_univ ℓ) ?_)
-    rw [(Nat.not_even_iff_odd.1 hodd).neg_one_pow]
+    rw [(show Odd _ from by first | exact hodd | exact Nat.not_even_iff_odd.1 hodd).neg_one_pow]
     norm_num
   rw [e1, sign_sum_aux (fun s ℓ => (Finset.univ.filter (fun e => x e = ℓ ∧ s ∈ T e)).card), hz]
   simp

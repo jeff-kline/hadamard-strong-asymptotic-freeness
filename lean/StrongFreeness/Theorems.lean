@@ -1,8 +1,4 @@
-import StrongFreeness.Network
-import StrongFreeness.Chain
-import StrongFreeness.Saving
-import StrongFreeness.SignedPerm
-import StrongFreeness.Fourier
+import StrongFreeness.Statements
 
 /-! Final named theorems: each restates a headline pinned statement. -/
 
