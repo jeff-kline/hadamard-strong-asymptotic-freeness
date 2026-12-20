@@ -62,23 +62,28 @@ Voiculescu proved that deterministic matrices conjugated by independent Haar uni
 - Section 7 proves Theorem 1 and Corollary 2.
 - Section 8 treats the diagonal model, and Section 9 the counterexample without signs.
 
-| Claim | Status |
-|---|---|
-| Theorem 1 and Corollaries 2 and 3 | proved on paper; checked by process-separated AI audits; independent human expert review pending |
-| Proposition 4 and Remark 5 | proved on paper |
-| Finite steps of Lemmas 2.1 and 3.1, equation (2) in Section 4.1, and Proposition 4 | checked in Lean 4 ([`lean/`](lean/)) |
+| Result | Proof in the paper | Formalized in Lean 4 |
+|---|---|---|
+| Theorem 1 | yes | no |
+| Corollaries 2 and 3 | yes | no |
+| Proposition 4 | yes | yes, except the limit 1/4 of the probability bound, the free-limit norm 3/4 and the failure of norm convergence |
+| Remark 5 | yes | no |
+| Lemmas 2.1 and 3.1 | yes | no |
+| Lemmas 4.1 and 4.2; Proposition 4.3 | yes | no |
+| Lemmas 7.1 and 7.2 | yes | no |
+| Propositions 5.1 and 5.2 (norm bound for word sums) | yes | no |
+| Propositions 6.1 and 6.2 (approximate inverses from finite alphabets) | yes | no |
 
-A Lean 4 formalization in [`lean/`](lean/) checks finite steps of the proofs:
-- the norm inequalities behind Lemma 2.1, for one merge and for two arrays;
-- the row, column and entry bounds for chain kernels and their products, and the $\sqrt n$ saving, used in the proof of Lemma 3.1;
-- equation (2) of Section 4.1 in a generic form, for arbitrary functions of the labels;
-- for Proposition 4 and every $n\ge4$, that the compression has norm at least one with probability at least $\lfloor n/4\rfloor/n$ for every $B_n$ fixing the constant vector, and norm exactly one on the same event when $B_n$ is an orthogonal projection.
+The paper's proofs were checked by process-separated AI audits; independent human expert review is pending.
 
-Theorem 1, the corollaries, Remark 5, the results of Sections 5 to 8, the matching and expansion arguments of Sections 3 and 4, and the strong convergence and free-limit value $3/4$ in Proposition 4 are proved or cited on paper, not formalized. The 42 declarations listed in `lean/StrongFreenessAudit.lean` depend only on Lean's standard axioms. Run `make lean` (needs `elan`; downloads the Mathlib cache), or see the CI run named in [VERIFICATION.md](VERIFICATION.md).
+Lemmas 2.1 and 3.1 are "no" because the formalization checks steps inside their proofs, and steps behind equation (2) of Section 4, not the results themselves; the other results marked "no" are not formalized. The directory [`lean/`](lean/) holds a Lean 4 formalization. The 42 declarations listed in `lean/StrongFreenessAudit.lean` depend only on Lean's standard axioms. Run `make lean` (needs `elan`; downloads the Mathlib cache), or see the CI run named in [VERIFICATION.md](VERIFICATION.md).
+- **Proposition 4 (counterexample without signs).** For every $n\ge4$, every $B_n$ fixing the constant vector, and every permutation with $1\in\sigma(\{1,\dots,\lfloor n/4\rfloor\})$, the compression fixes $e_1$ and so has norm at least one (`fourier_counterexample`, [`Theorems.lean`](lean/StrongFreeness/Theorems.lean)). This holds with probability at least $\lfloor n/4\rfloor/n$ over a uniform permutation (`fourier_counterexample_probability`, `fourier_counterexample_probability_real`). When $B_n$ is an orthogonal projection, of any rank, the norm equals one on that event (`fourier_counterexample_norm_eq_one`, `fourier_counterexample_probability_eq_one`). The arithmetic $3/8+3/8=3/4$ behind the free-limit value is checked (`three_quarters`), but the limit $1/4$ of the probability bound, the free limit itself, the strong convergence of $A_n$ and $B_n$, and the failure of norm convergence are not.
+- **Steps inside the proof of Lemma 2.1 (not the lemma).** The norm inequalities for one merge and for two arrays (`merge_step` in [`Theorems.lean`](lean/StrongFreeness/Theorems.lean); `frobNorm_mul_transpose_mul_le`, `kronecker_opNorm_le`, `bilinear_le` in [`Statements.lean`](lean/StrongFreeness/Statements.lean)). The flattening of arrays, the sesquilinear case and the induction over a general network are not checked.
+- **Steps inside the proof of Lemma 3.1 (not the lemma).** The row, column and entry bounds for chain kernels and their products (`kernel_unitary_pair`, `chain_product`), and the $\sqrt n$ saving (`sqrt_saving`). The matching argument and the bookkeeping of the lemma are not checked.
+- **Steps inside the derivation of equation (2) in Section 4.1.** The permutation average and the sign average, in generic form for arbitrary functions of the labels (`signed_perm_factorization`, `sign_avg_of_even`). Their combination, their instantiation to the trace expansion and the rest of Section 4 are not checked.
+- **Not formalized.** Theorem 1, Corollaries 2 and 3, Remark 5, the results of Sections 5 to 8, and the matching and expansion arguments of Sections 3 and 4. These are proved or cited in the paper only. No result depends on a numerical computation. The diagonal case also has a separate, shorter proof in the frozen notes ([`audit/inputs/diagonal/`](audit/inputs/diagonal/)).
 
-No result depends on a numerical computation. The diagonal case also has a separate, shorter proof in the frozen notes ([`audit/inputs/diagonal/`](audit/inputs/diagonal/)).
-
-Jeffery Kline directed the work and used AI in deriving, checking and writing it. No independent human expert has examined the proofs.
+Jeffery Kline directed the work and used AI in deriving, checking and writing it.
 
 ## Citation
 
